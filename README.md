@@ -51,7 +51,7 @@
   <img src="docs/assets/bench-apps-dark.svg" width="900" alt="Technic Remote 9-App Benchmark (240 ms RTT)" />
 </picture>
 
-<sub>**[▶ 4K60 Video](https://www.youtube.com/watch?v=Bq3B-bukrRM)** · **[Full Report](https://technic-remote.com/blog/fastest-remote-desktop-benchmark)** · **[Mac Benchmark](https://technic-remote.com/blog/best-remote-desktop-for-mac-benchmark)** · **[Benchmark Repo](https://github.com/technic-informatique/technic-remote)**</sub>
+<sub>**[▶ 4K60 Video](https://www.youtube.com/watch?v=Bq3B-bukrRM)** · **[Full Report](https://technic-remote.com/blog/fastest-remote-desktop-benchmark)** · **[Mac Benchmark](https://technic-remote.com/blog/best-remote-desktop-for-mac-benchmark)** · **[Benchmark Repo](https://github.com/QuadLife/TechnicRemote)**</sub>
 </div>
 
 <br />
@@ -68,9 +68,9 @@ Or, if you prefer the traditional way:
 
 | Platform | Download |
 | :--- | :--- |
-| **macOS** · 14.0+ (Apple Silicon) | [TechnicRemote-arm64.dmg](https://github.com/technic-informatique/technic-remote/releases/latest/download/TechnicRemote-arm64.dmg) (0.50 MB) |
-| **Windows** · 10 / 11 (x64) | [TechnicRemote-windows-x64-setup.exe](https://github.com/technic-informatique/technic-remote/releases/latest/download/TechnicRemote-windows-x64-setup.exe) (0.53 MB) · [Portable .zip](https://github.com/technic-informatique/technic-remote/releases/latest/download/TechnicRemote-windows-x64.zip) |
-| **Linux** · Wayland ([Support Matrix](linux/README.md)) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/technic-informatique/technic-remote/releases/latest) (~0.32 MB) |
+| **Windows** · 10 / 11 (x64) | [Installer .exe](https://github.com/QuadLife/TechnicRemote/releases/download/v2.0.0/Technic.Remote-2.0.0-windows-x64-setup.exe) (0.60 MB) · [Portable .zip](https://github.com/QuadLife/TechnicRemote/releases/download/v2.0.0/Technic.Remote-2.0.0-windows-x64.zip) (0.70 MB) · [Separate binaries](https://github.com/QuadLife/TechnicRemote/releases/download/v2.0.0/Technic.Remote-2.0.0-windows-x64-binaries.zip) — built by GitHub Actions, unsigned (SmartScreen: "More info" → "Run anyway") |
+| **macOS** · 14.0+ (Apple Silicon) | No prebuilt `.dmg` in this fork yet — build from source with `./macos/build.sh` |
+| **Linux** · Wayland ([Support Matrix](linux/README.md)) | No prebuilt package in this fork yet — build with `linux/packaging/deb/build-deb.sh` (Debian/Ubuntu) or `makepkg` on `linux/packaging/arch/PKGBUILD` |
 
 1. **Install the host** on the machine you want to control - on macOS, drag **Technic Remote.app** to `/Applications` and grant **Screen Recording** & **Accessibility**; on Windows, run the single-file installer (see [windows/README.md](windows/README.md)); on Linux (Wayland), install the `.pkg.tar.zst` or `.deb` package and enable `technic-remote-host.service` (see [linux/README.md](linux/README.md) for the full support matrix).
 2. **Enable HTTPS Certificates** in your [Tailscale Admin Console](https://login.tailscale.com/admin/dns) - or switch Technic Remote to **LAN / VPN** mode for local networks, Headscale, NetBird, ZeroTier, or custom WireGuard.
@@ -264,7 +264,7 @@ See **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)** for Apple notarization (`maco
 
 ## Philosophy
 
-Technic Remote is an **opinionated, open-source** (not open-contribution) project maintained clean-room, so external pull requests and suggested code patches or implementations are not needed or accepted (PRs are closed automatically). What genuinely helps is opening an [Issue](https://github.com/technic-informatique/technic-remote/issues) with clear bug reports and reproduction steps, test cases, real-world diagnostics (including `technic-remote status`), or feature and design directions.
+Technic Remote is an **opinionated, open-source** (not open-contribution) project maintained clean-room, so external pull requests and suggested code patches or implementations are not needed or accepted (PRs are closed automatically). What genuinely helps is opening an [Issue](https://github.com/QuadLife/TechnicRemote/issues) with clear bug reports and reproduction steps, test cases, real-world diagnostics (including `technic-remote status`), or feature and design directions.
 
 <br />
 
