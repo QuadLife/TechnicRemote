@@ -7,8 +7,8 @@
 
 namespace tv::settings {
 
-inline constexpr const char* kLocalKeyHeader = "X-Technic Remote-Local";
-inline constexpr const wchar_t* kLocalKeyHeaderW = L"X-Technic Remote-Local";
+inline constexpr const char* kLocalKeyHeader = "X-TechnicRemote-Local";
+inline constexpr const wchar_t* kLocalKeyHeaderW = L"X-TechnicRemote-Local";
 inline constexpr size_t kLocalKeyBytes = 32;
 inline constexpr size_t kLocalKeyHexLen = kLocalKeyBytes * 2;
 

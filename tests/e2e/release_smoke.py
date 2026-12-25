@@ -100,7 +100,7 @@ def _http_json(url: str, *, method: str = "GET", body: dict[str, Any] | None = N
     if is_loopback_url(url):
         local_key = _read_local_key()
         if local_key:
-            headers["X-Technic Remote-Local"] = local_key
+            headers["X-TechnicRemote-Local"] = local_key
     if origin:
         headers["Origin"] = origin
     if body is not None:

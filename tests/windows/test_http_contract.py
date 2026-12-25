@@ -121,7 +121,7 @@ class HTTPContract(unittest.TestCase):
         p = port or self.port
         h = {'Host': f'127.0.0.1:{p}'}
         if include_local_key and p == self.port:
-            h['X-Technic Remote-Local'] = self.local_key
+            h['X-TechnicRemote-Local'] = self.local_key
         h.update(headers or {})
         lower = {k.lower() for k in h}
         if 'content-length' not in lower and 'transfer-encoding' not in lower: h['Content-Length'] = str(len(body))
@@ -428,7 +428,7 @@ class HTTPContract(unittest.TestCase):
         ]:
             body = b'{}' if method == 'POST' else b''
             self.assertEqual(self.request(path, method, extra, body, include_local_key=False)[0], 403)
-            self.assertEqual(self.request(path, method, dict(extra, **{'X-Technic Remote-Local': wrong}), body, include_local_key=False)[0], 403)
+            self.assertEqual(self.request(path, method, dict(extra, **{'X-TechnicRemote-Local': wrong}), body, include_local_key=False)[0], 403)
         self.assertEqual(self.request('/api/status')[0], 200)
         self.assertEqual(self.request('/api/direct', 'POST', {}, b'{}')[0], 403)
         self.assertEqual(self.post('/api/direct', b'{}')[0], 200)
