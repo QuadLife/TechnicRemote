@@ -129,7 +129,7 @@ static bool systemd_service_is_active(void) {
     return active;
 }
 
-static bool pid_matches_technic-remote_exe(int pid_num, const struct stat *self_exe_st,
+static bool pid_matches_technic_remote_exe(int pid_num, const struct stat *self_exe_st,
                                        bool has_self_exe) {
     char exe_path[96];
     snprintf(exe_path, sizeof(exe_path), "/proc/%d/exe", pid_num);
@@ -191,7 +191,7 @@ static bool proc_has_wayland_display(int pid_num) {
     return has_wl;
 }
 
-static bool match_technic-remote_host_cmdline(int pid_num, const char *buf, size_t len,
+static bool match_technic_remote_host_cmdline(int pid_num, const char *buf, size_t len,
                                           uint16_t target_port) {
     const char *argv[64];
     size_t argc = 0;
@@ -246,7 +246,7 @@ static bool stop_running_up_instances(uint16_t target_port) {
         struct stat st;
         if (stat(pdir, &st) != 0 || st.st_uid != my_uid) continue;
 
-        if (!pid_matches_technic-remote_exe(pid_num, &self_exe_st, has_self_exe)) continue;
+        if (!pid_matches_technic_remote_exe(pid_num, &self_exe_st, has_self_exe)) continue;
 
         char cmd_path[96];
         snprintf(cmd_path, sizeof(cmd_path), "/proc/%d/cmdline", pid_num);
@@ -259,7 +259,7 @@ static bool stop_running_up_instances(uint16_t target_port) {
         if (n <= 0) continue;
         buf[n] = '\0';
 
-        if (match_technic-remote_host_cmdline(pid_num, buf, (size_t)n, target_port)) {
+        if (match_technic_remote_host_cmdline(pid_num, buf, (size_t)n, target_port)) {
             if (kill(pid, SIGTERM) == 0) {
                 pids[pid_count++] = pid;
             }
