@@ -45,14 +45,14 @@ def _parse_control(control_text: str) -> dict[str, str]:
 
 class DebPackagingContractTest(unittest.TestCase):
     def _build_control_fields(self, arch: str) -> dict[str, str]:
-        with tempfile.TemporaryDirectory(prefix=f"tailremote-deb-{arch}-") as tmp:
+        with tempfile.TemporaryDirectory(prefix=f"technic-remote-deb-{arch}-") as tmp:
             root = Path(tmp)
             stub_bin = root / "stub-bin"
             out_dir = root / "out"
             stub_bin.mkdir()
             out_dir.mkdir()
 
-            dummy_bin = root / "tailremote"
+            dummy_bin = root / "technic-remote"
             dummy_bin.write_bytes(b"\x7fELFdummy")
             dummy_bin.chmod(0o755)
 
@@ -133,7 +133,7 @@ class DebPackagingContractTest(unittest.TestCase):
                 f"build-deb.sh failed for {arch}:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
             )
 
-            deb_path = out_dir / f"tailremote_2.5.0_{arch}.deb"
+            deb_path = out_dir / f"technic-remote_2.5.0_{arch}.deb"
             self.assertTrue(deb_path.is_file(), f"Expected .deb at {deb_path}")
 
             if has_dpkg_deb:

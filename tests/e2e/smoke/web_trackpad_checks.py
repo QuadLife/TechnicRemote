@@ -122,8 +122,8 @@ def run_trackpad_bottom_check(cdp: Any, base_url: str, status_state: dict[str, A
                 if abs(slack - expected) > 1:
                     raise RuntimeError(f'Bottom slack failed ({width}x{height}, {visibility}): {slack} != {expected}')
                 print(f'trackpad {width}x{height} {visibility}: slack={slack:.2f}px, line={line:.2f}px, dockTop={end["dockTop"]:.2f}px, movingSamples={len(moving)}')
-                if os.environ.get('TAILREMOTE_WEB_SCREENSHOTS'):
-                    path = Path(os.environ['TAILREMOTE_WEB_SCREENSHOTS'])
+                if os.environ.get('TECHNIC_REMOTE_WEB_SCREENSHOTS'):
+                    path = Path(os.environ['TECHNIC_REMOTE_WEB_SCREENSHOTS'])
                     path.mkdir(parents=True, exist_ok=True)
                     shot = cdp.call('Page.captureScreenshot', {'format': 'png'}, session_id=sid)
                     (path / f'trackpad-{width}x{height}-{visibility}.png').write_bytes(base64.b64decode(shot['data']))

@@ -195,7 +195,7 @@ export function initSession({
   };
 
   const tabId = Math.random().toString(36).slice(2);
-  const tabChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('tailremote.sessions') : null;
+  const tabChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('technic-remote.sessions') : null;
   const claimTab = (displayId) => tabChannel?.postMessage({ type: 'claim', tabId, displayId });
   if (tabChannel) {
     tabChannel.onmessage = ({ data }) => {
@@ -246,7 +246,16 @@ export function initSession({
       ov()?.showConnection(t('conn.connectingTo', { name: host.name }));
     }
     try {
-      const pc = new RTCPeerConnection({ iceServers: [] });
+      // Technic Direct: public STUN servers let both sides gather server-reflexive
+      // (srflx) candidates so peer-to-peer media also works across the Internet,
+      // not just on LAN / VPN. Harmless on LAN (extra candidates are just tested
+      // alongside the host ones).
+      const pc = new RTCPeerConnection({
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+        ],
+      });
       const channel = pc.createDataChannel('input');
       channel.binaryType = 'arraybuffer';
       let inputFailed = false;

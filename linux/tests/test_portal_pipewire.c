@@ -35,7 +35,7 @@ static void test_restore_token_persistence(void) {
 
     char tok_path[512];
     snprintf(tok_path, sizeof(tok_path), "%s/portal_restore_token", tmpdir);
-    TR_CHECK(setenv("TAILREMOTE_PORTAL_TOKEN_PATH", tok_path, 1) == 0);
+    TR_CHECK(setenv("TECHNIC_REMOTE_PORTAL_TOKEN_PATH", tok_path, 1) == 0);
 
     char out[256] = {0};
     TR_CHECK(tr_portal_token_path(out, sizeof(out)));
@@ -71,7 +71,7 @@ static void test_restore_token_persistence(void) {
     snprintf(lock_path, sizeof(lock_path), "%s.lock", tok_path);
     (void)unlink(lock_path);
     (void)rmdir(tmpdir);
-    unsetenv("TAILREMOTE_PORTAL_TOKEN_PATH");
+    unsetenv("TECHNIC_REMOTE_PORTAL_TOKEN_PATH");
 }
 
 static void test_pipewire_format_and_layout(void) {
@@ -261,8 +261,8 @@ static void test_virtual_restore_token_isolation(void) {
     TR_CHECK(mkdtemp(tmpdir) != NULL);
 
     TR_CHECK(setenv("XDG_CONFIG_HOME", tmpdir, 1) == 0);
-    unsetenv("TAILREMOTE_PORTAL_TOKEN_PATH");
-    unsetenv("TAILREMOTE_PORTAL_VIRTUAL_TOKEN_PATH");
+    unsetenv("TECHNIC_REMOTE_PORTAL_TOKEN_PATH");
+    unsetenv("TECHNIC_REMOTE_PORTAL_VIRTUAL_TOKEN_PATH");
 
     char phys_path[512] = {0};
     char virt_path[512] = {0};
@@ -273,7 +273,7 @@ static void test_virtual_restore_token_isolation(void) {
     TR_CHECK(strcmp(phys_path, virt_path) != 0);
 
     char cfg_dir[512];
-    snprintf(cfg_dir, sizeof(cfg_dir), "%s/tailremote", tmpdir);
+    snprintf(cfg_dir, sizeof(cfg_dir), "%s/technic-remote", tmpdir);
     TR_CHECK(mkdir(cfg_dir, 0700) == 0);
 
     TR_CHECK(tr_portal_token_save("phys-token-111"));
@@ -307,7 +307,7 @@ static void test_virtual_restore_token_isolation(void) {
     unsetenv("XDG_CONFIG_HOME");
 }
 
-#ifdef TAILREMOTE_HAS_PIPEWIRE
+#ifdef TECHNIC_REMOTE_HAS_PIPEWIRE
 #include <spa/buffer/buffer.h>
 #include <spa/buffer/meta.h>
 
@@ -359,7 +359,7 @@ void test_portal_streams(void);
 
 int main(void) {
     test_portal_streams();
-#ifdef TAILREMOTE_HAS_PIPEWIRE
+#ifdef TECHNIC_REMOTE_HAS_PIPEWIRE
     test_cursor_metadata();
     test_hdr_negotiation();
     test_hdr_cursor();

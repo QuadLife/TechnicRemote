@@ -187,7 +187,7 @@ size_t tr_wol_probe_online_peers_deadline(const char *const *peer_ids,
             continue;
         }
         const char *svc = tr_jv_str(tr_jv_get(root, "service"), "");
-        if (strcmp(svc, "tailremote") != 0) {
+        if (strcmp(svc, "technic-remote") != 0) {
             tr_json_free(root);
             continue;
         }
@@ -409,7 +409,7 @@ void tr_wol_wake_interfaces_deadline(const tr_lan_iface_t *interfaces, size_t if
     }
     out->http_status = 409;
     snprintf(out->error, sizeof(out->error),
-             "Not on %s and no online TailRemote peer on that LAN is available to relay Wake-on-LAN.",
+             "Not on %s and no online Technic Remote peer on that LAN is available to relay Wake-on-LAN.",
              subnets[0] ? subnets : "target LAN");
 }
 

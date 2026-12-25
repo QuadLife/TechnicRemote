@@ -1,13 +1,13 @@
 # Changelog
 
-All notable changes to TailRemote are documented in this file.
+All notable changes to Technic Remote are documented in this file.
 Each release section is the single source of truth for GitHub Release notes (extracted via `python3 scripts/extract-changelog.py <version>`).
 
 ## v2.5.0 (2026-12-25)
 
 Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 
-> Native apps for iPad, Android, Desktop & Steam Deck: [tailremote.com/apps](https://tailremote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/tailremote/issues/179)).
+> Native apps for iPad, Android, Desktop & Steam Deck: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/technic-remote/issues/179)).
 
 ### Highlights
 - **3-OS 10-bit HDR10 & wide-gamut streaming**: Added 10-bit HEVC HDR10 streaming on macOS and Linux (PipeWire / VA-API / NVENC / Wayland) alongside Windows, with accurate CICP / VUI colorimetry and SDR/HDR capability negotiation (#255, #308).
@@ -24,13 +24,13 @@ Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 
 ## v2.4.0 (2026-12-21)
 
-> Native apps for iPad, Android, Desktop & Steam Deck: [tailremote.com/apps](https://tailremote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/tailremote/issues/179)).
+> Native apps for iPad, Android, Desktop & Steam Deck: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/technic-remote/issues/179)).
 
 ### Highlights
 - **Ubuntu & Debian Linux support (`.deb`, amd64 / arm64) and broader Wayland desktop support**: Added `.deb` packages with in-app update support, `xdg-desktop-portal` + PipeWire capture and RemoteDesktop/EIS input for GNOME and KDE Plasma 6, Sway headless virtual displays, native portal virtual displays with dynamic resolution resizing, and runtime software H.264 fallback.
 - **Map-like mobile touch gestures**: Added momentum pan and scroll inertia, rubber-band edge bounce, one-handed tap-and-drag thumb zoom with deferred single-tap clicks, velocity-based touch mouse-mode pointer acceleration, crisper click feedback, and faster PWA shell startup.
 - **On-demand 120 Hz macOS virtual displays**: Enabled native 120 Hz virtual display mode on macOS hosts with capped HEVC PTS stepping.
-- **Direct Network default when Tailscale is absent & persistent auth**: Automatically enables Direct Network on macOS, Windows, and Linux when Tailscale is not installed, persists Direct Network session cookies across restarts, and advertises `_tailremote._tcp` over mDNS for native apps.
+- **Direct Network default when Tailscale is absent & persistent auth**: Automatically enables Direct Network on macOS, Windows, and Linux when Tailscale is not installed, persists Direct Network session cookies across restarts, and advertises `_technic-remote._tcp` over mDNS for native apps.
 - **Binary WebRTC DataChannel protocol**: Migrated all uplink and downlink DataChannel control and input frames across macOS, Windows, Linux, and Web to compact binary opcodes with zero JSON parsing on the DataChannel.
 - **Leaner OTA & Linux packages**: Switched macOS OTA archives to ARM64 BCJ `.tar.xz` (macOS 14+) and enabled `-Oz` / `DT_RELR` / extreme xz compression for Linux packages.
 - **Signed installer sizes**: macOS `595 KB` `.dmg` (`499 KB` ARM64 `.tar.xz` OTA), Windows `558 KB` EV-signed `setup.exe` (`695 KB` `.zip`), Linux `312 KB` amd64 `.deb` / `300 KB` arm64 `.deb` / `324 KB` Arch `.pkg.tar.zst`.
@@ -44,21 +44,21 @@ Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 
 ## v2.3.2 (2026-12-19)
 
-> Windows hotfix release (macOS remains on v2.3.1, Linux remains on v2.3.0). Native apps for iOS, Android & Steam: [tailremote.com/apps](https://tailremote.com/apps/).
+> Windows hotfix release (macOS remains on v2.3.1, Linux remains on v2.3.0). Native apps for iOS, Android & Steam: [technic-remote.com/apps](https://technic-remote.com/apps/).
 
 ### Fixes
 - **Windows remote cursor visibility (#199)**: Kept the remote cursor visible when Windows reports touch-suppressed cursor state, runs without a physical mouse attached, or runs in Remote Unlock SYSTEM service mode.
 
 ## v2.3.1 (2026-12-19)
 
-> macOS hotfix release (Windows and Linux remain on v2.3.0). Native apps for iOS, Android & Steam: [tailremote.com/apps](https://tailremote.com/apps/).
+> macOS hotfix release (Windows and Linux remain on v2.3.0). Native apps for iOS, Android & Steam: [technic-remote.com/apps](https://technic-remote.com/apps/).
 
 ### Fixes
 - **macOS Tailscale Serve 403 regression (#188)**: Accepted Mac App Store Tailscale code signatures alongside Developer ID builds in loopback proxy verification, and handled restricted kernel socket table lookups on macOS 27 so both Mac App Store and standalone Tailscale Serve connections work reliably.
 
 ## v2.3.0 (2026-12-19)
 
-> Native apps for iOS, Android & Steam: [tailremote.com/apps](https://tailremote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/tailremote/issues/179)).
+> Native apps for iOS, Android & Steam: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/technic-remote/issues/179)).
 
 ### Highlights
 - **Color-accurate wide-gamut & HDR10 streaming (ITU-T H.273 / CICP)**: Added native Display P3 wide-gamut streaming on macOS, opt-in 10-bit HDR10 (BT.2020 / PQ) streaming on Windows (#12), and accurate sRGB BT.709 VUI colorimetry signaling on Linux NVENC and VA-API encoders.
@@ -125,7 +125,7 @@ Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 ## v1.2.2 (2026-12-10)
 
 ### Fixes
-- **macOS launch crash fix**: Fixed an Objective-C runtime crash (`SIGABRT`) that could occur when opening or resizing the TailRemote Hub window in `v1.2.1`. Windows binaries are unchanged from the signed `v1.2.1` release.
+- **macOS launch crash fix**: Fixed an Objective-C runtime crash (`SIGABRT`) that could occur when opening or resizing the Technic Remote Hub window in `v1.2.1`. Windows binaries are unchanged from the signed `v1.2.1` release.
 
 ## v1.2.1 (2026-12-10)
 
@@ -142,7 +142,7 @@ Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 
 ### Highlights
 - **Razor-sharp 1440p60 / 4K60 text clarity & weak-network recovery**: Overhauled TailRTC pacing, congestion recovery, and post-scroll refinement across macOS and Windows. Cuts 1440p60 HEVC full p99 latency by 85% (17.2 ms vs. 113.0 ms), cuts 4K60 HEVC CPU usage by 50%, snaps dense text sharp within half a second of stopping, and keeps high-RTT / lossy links crisp and responsive.
-- **Wake-on-LAN & Tailnet relay wake**: Wake sleeping machines on your LAN directly from the macOS/Windows panel, browser viewer, or `tailremote wake` CLI, automatically relaying magic packets through any online peer on the same network.
+- **Wake-on-LAN & Tailnet relay wake**: Wake sleeping machines on your LAN directly from the macOS/Windows panel, browser viewer, or `technic-remote wake` CLI, automatically relaying magic packets through any online peer on the same network.
 - **Self-contained Windows `TailOpus` (128 kbps) & `MiniQr`**: Replaced third-party `libopus` and `qrcodegen` with zero-dependency in-tree encoders for cleaner 128 kbps stereo audio and a leaner Windows host.
 - **Folder drag-and-drop & instant clipboard transfer**: Drop full folders recursively with independent transfer jobs, live progress queue, and immediate remote clipboard upload.
 - **Windows HDR-to-SDR tone-mapping**: Automatically captures Windows HDR desktops in FP16 and tone-maps to BT.709 SDR so colors stay accurate instead of washed out.
@@ -158,9 +158,9 @@ Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 ## v1.1.0 (2026-12-08)
 
 ### Highlights
-- **Both installers under 500 KB**: Offloaded DTLS/SRTP crypto to native OS libraries (`CommonCrypto`/`Security.framework` on macOS, Windows CNG on Windows), trimmed DTLS client code and unused dependencies, bringing both signed installers below 500 KB (macOS notarized `.dmg` 474 KB, Windows EV-signed `setup.exe` 484 KB, `TailRemote.exe` under 1 MB).
+- **Both installers under 500 KB**: Offloaded DTLS/SRTP crypto to native OS libraries (`CommonCrypto`/`Security.framework` on macOS, Windows CNG on Windows), trimmed DTLS client code and unused dependencies, bringing both signed installers below 500 KB (macOS notarized `.dmg` 474 KB, Windows EV-signed `setup.exe` 484 KB, `Technic Remote.exe` under 1 MB).
 - **10-byte binary input protocol**: Replaced JSON on the high-frequency mouse, wheel, and keyboard DataChannel hot path with fixed-size binary frames (-92% payload size).
-- **Streamlined zero-JSON CLI**: Removed `--json`, `devices`, and `open` (run `tailremote` with no arguments to open the window). `tailremote status` now expands version, displays, active sessions, and Tailnet peers in one plain-text view, and `tailremote update` upgrades in place.
+- **Streamlined zero-JSON CLI**: Removed `--json`, `devices`, and `open` (run `technic-remote` with no arguments to open the window). `technic-remote status` now expands version, displays, active sessions, and Tailnet peers in one plain-text view, and `technic-remote update` upgrades in place.
 
 ### Fixes
 - **Android Chrome + Retina macOS**: Probe and upgrade HEVC `level-id` so Android Chrome no longer clamps Retina Mac capture down to 922x598.
@@ -202,4 +202,4 @@ Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 - **Zero-framework native hosts**: Pure AppKit + `Network.framework` (`TailHTTP`) on macOS (signed & notarized `.dmg`), and pure Win32/Direct2D + Winsock2 (`TailHTTP`) on Windows (GlobalSign EV-signed installer).
 - **In-session hot display switching & virtual displays**: Native HiDPI virtual displays on headless Macs, 1-click signed virtual display driver on Windows, and seamless display switching without reconnecting.
 - **Desktop & touch viewer**: Frameless desktop app window, GPU local cursor and touch dock on phones/tablets, 3-zone drag-and-drop file transfer, and optional Lock Screen / UAC unlock helper.
-- **CLI & AI agent ready**: `tailremote` CLI and `SKILL.md`.
+- **CLI & AI agent ready**: `technic-remote` CLI and `SKILL.md`.

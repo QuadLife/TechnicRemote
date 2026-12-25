@@ -9,7 +9,7 @@
 #define CHECK(expr) do { if (!(expr)) { fprintf(stderr, "Stream contract failed at %d\n", __LINE__); exit(1); } } while (0)
 
 void test_portal_streams(void) {
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
     int fds[2];
     CHECK(socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, fds) == 0);
     sd_bus *bus = NULL;
@@ -17,7 +17,7 @@ void test_portal_streams(void) {
     CHECK(sd_bus_new(&bus) >= 0);
     CHECK(sd_bus_set_fd(bus, fds[0], fds[0]) >= 0);
     CHECK(sd_bus_start(bus) >= 0);
-    CHECK(sd_bus_message_new_signal(bus, &m, "/test", "org.tailremote.Test", "Streams") >= 0);
+    CHECK(sd_bus_message_new_signal(bus, &m, "/test", "org.technic-remote.Test", "Streams") >= 0);
     CHECK(sd_bus_message_open_container(m, 'a', "(ua{sv})") >= 0);
     CHECK(sd_bus_message_append(m, "(ua{sv})", 41u, 5,
         "size", "(ii)", 1600, 900, "position", "(ii)", -1600, 0,

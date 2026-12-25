@@ -27,6 +27,12 @@ typedef struct tailrtc_config_s {
     uint32_t min_bitrate_bps;
     uint16_t mtu;
     int tailscale_only; /* 0 = allow any peer (direct/loopback), 1 = Tailscale CGNAT/ULA only */
+    /* Optional "host:port" public STUN server. When set (and tailscale_only is 0),
+     * the media UDP socket performs a plain RFC 5389 binding against it before the
+     * first SDP answer and the resulting server-reflexive (srflx) candidate is
+     * appended to the answer, enabling direct peer-to-peer media across the
+     * Internet (Technic Direct by unique ID) for endpoint-independent-mapping NATs. */
+    const char *stun_server;
 } tailrtc_config_t;
 
 typedef struct tailrtc_video_frame_s {

@@ -127,7 +127,7 @@ static size_t sweep(tr_host_peer_row_t *rows, const tr_ts_status_t *ts, const at
             continue;
         }
         const char *svc = tr_jv_str(tr_jv_get(root, "service"), "");
-        if (strcmp(svc, "tailremote") != 0) {
+        if (strcmp(svc, "technic-remote") != 0) {
             tr_json_free(root);
             continue;
         }

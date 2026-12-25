@@ -99,32 +99,32 @@ SHLIB_DIR="${WORK_DIR}/shlib"
 trap 'rm -rf "$WORK_DIR"' EXIT
 mkdir -p "$STAGE_DIR" "$SHLIB_DIR"
 
-install -Dm755 "$BINARY" "${STAGE_DIR}/usr/bin/tailremote"
+install -Dm755 "$BINARY" "${STAGE_DIR}/usr/bin/technic-remote"
 if command -v strip >/dev/null 2>&1; then
     strip --strip-all -R .comment -R .note.gnu.gold-version -R .note.ABI-tag \
-        "${STAGE_DIR}/usr/bin/tailremote"
+        "${STAGE_DIR}/usr/bin/technic-remote"
 fi
 
-install -Dm644 "${SOURCE_DIR}/linux/packaging/tailremote-host.service" \
-    "${STAGE_DIR}/usr/lib/systemd/user/tailremote-host.service"
-install -Dm755 "${SOURCE_DIR}/linux/packaging/waybar-tailremote.sh" \
-    "${STAGE_DIR}/usr/share/tailremote/waybar-tailremote.sh"
-install -Dm644 "${SOURCE_DIR}/linux/packaging/tailremote.desktop" \
-    "${STAGE_DIR}/usr/share/applications/tailremote.desktop"
+install -Dm644 "${SOURCE_DIR}/linux/packaging/technic-remote-host.service" \
+    "${STAGE_DIR}/usr/lib/systemd/user/technic-remote-host.service"
+install -Dm755 "${SOURCE_DIR}/linux/packaging/waybar-technic-remote.sh" \
+    "${STAGE_DIR}/usr/share/technic-remote/waybar-technic-remote.sh"
+install -Dm644 "${SOURCE_DIR}/linux/packaging/technic-remote.desktop" \
+    "${STAGE_DIR}/usr/share/applications/technic-remote.desktop"
 
-install -dm755 "${STAGE_DIR}/usr/share/tailremote/web"
-cp -a "${SOURCE_DIR}/web/." "${STAGE_DIR}/usr/share/tailremote/web/"
-python3 "${SOURCE_DIR}/scripts/minify-web.py" "${STAGE_DIR}/usr/share/tailremote/web"
+install -dm755 "${STAGE_DIR}/usr/share/technic-remote/web"
+cp -a "${SOURCE_DIR}/web/." "${STAGE_DIR}/usr/share/technic-remote/web/"
+python3 "${SOURCE_DIR}/scripts/minify-web.py" "${STAGE_DIR}/usr/share/technic-remote/web"
 
 install -dm755 "${STAGE_DIR}/usr/share/icons/hicolor/scalable/apps"
-ln -s /usr/share/tailremote/web/icon.svg \
-    "${STAGE_DIR}/usr/share/icons/hicolor/scalable/apps/tailremote.svg"
+ln -s /usr/share/technic-remote/web/icon.svg \
+    "${STAGE_DIR}/usr/share/icons/hicolor/scalable/apps/technic-remote.svg"
 
-install -dm755 "${STAGE_DIR}/usr/share/doc/tailremote"
-cat > "${STAGE_DIR}/usr/share/doc/tailremote/copyright" <<'EOF'
+install -dm755 "${STAGE_DIR}/usr/share/doc/technic-remote"
+cat > "${STAGE_DIR}/usr/share/doc/technic-remote/copyright" <<'EOF'
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: tailremote
-Source: https://github.com/LewisOrton/tailremote
+Upstream-Name: technic-remote
+Source: https://github.com/LewisOrton/technic-remote
 
 Files: *
 Copyright: 2025-2026 Lewis Orton
@@ -135,7 +135,7 @@ License: AGPL-3.0-only
  .
  See https://www.gnu.org/licenses/agpl-3.0.en.html for the full license text.
 EOF
-chmod 0644 "${STAGE_DIR}/usr/share/doc/tailremote/copyright"
+chmod 0644 "${STAGE_DIR}/usr/share/doc/technic-remote/copyright"
 
 INSTALLED_SIZE="$(du -sk "${STAGE_DIR}" | awk '{print $1}')"
 
@@ -144,12 +144,12 @@ SHLIBS_DEPENDS=""
 if command -v dpkg-shlibdeps >/dev/null 2>&1; then
     mkdir -p "${SHLIB_DIR}/debian"
     cat > "${SHLIB_DIR}/debian/control" <<EOF
-Source: tailremote
+Source: technic-remote
 
-Package: tailremote
+Package: technic-remote
 Architecture: ${ARCH}
 EOF
-    SHLIBS_OUT="$(cd "$SHLIB_DIR" && dpkg-shlibdeps -O "${STAGE_DIR}/usr/bin/tailremote" 2>/dev/null || true)"
+    SHLIBS_OUT="$(cd "$SHLIB_DIR" && dpkg-shlibdeps -O "${STAGE_DIR}/usr/bin/technic-remote" 2>/dev/null || true)"
     SHLIBS_DEPENDS="$(printf '%s\n' "$SHLIBS_OUT" | sed -n 's/^shlibs:Depends=//p' | head -n 1)"
 fi
 
@@ -168,13 +168,13 @@ fi
 
 install -dm755 "${STAGE_DIR}/DEBIAN"
 cat > "${STAGE_DIR}/DEBIAN/control" <<EOF
-Package: tailremote
+Package: technic-remote
 Version: ${VERSION}
 Section: net
 Priority: optional
 Architecture: ${ARCH}
 Maintainer: Lewis Orton <hello@lewiso.com>
-Homepage: https://tailremote.com
+Homepage: https://technic-remote.com
 Installed-Size: ${INSTALLED_SIZE}
 Depends: ${DEPENDS}
 Recommends: ${RECOMMENDS}
@@ -216,7 +216,7 @@ EOF
 chmod 0755 "${STAGE_DIR}/DEBIAN/postrm"
 
 mkdir -p "$OUT_DIR"
-DEB_PATH="${OUT_DIR}/tailremote_${VERSION}_${ARCH}.deb"
+DEB_PATH="${OUT_DIR}/technic-remote_${VERSION}_${ARCH}.deb"
 dpkg-deb --build --root-owner-group -Zxz -z9 -Sextreme "$STAGE_DIR" "$DEB_PATH"
 
 if [[ "$ARCH" == "amd64" ]]; then

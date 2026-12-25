@@ -1,7 +1,7 @@
 import Darwin
 import Foundation
 import XCTest
-@testable import TailRemote
+@testable import Technic Remote
 
 final class PeersAuthTests: XCTestCase {
     private var root: URL!
@@ -77,7 +77,7 @@ final class PeersAuthTests: XCTestCase {
     }
 
     func testPeersEndpointAuthBoundaries() async throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("TailRemote-peers-auth-\(UUID())")
+        root = FileManager.default.temporaryDirectory.appendingPathComponent("Technic Remote-peers-auth-\(UUID())")
         let webRoot = root.appendingPathComponent("web")
         try FileManager.default.createDirectory(at: webRoot, withIntermediateDirectories: true)
         try Data("<html></html>".utf8).write(to: webRoot.appendingPathComponent("index.html"))
@@ -147,7 +147,7 @@ final class PeersAuthTests: XCTestCase {
         let localResp = try request(
             "/api/peers",
             hostHeader: "127.0.0.1:\(mainPort)",
-            headers: ["X-TailRemote-Local": srv.localKey],
+            headers: ["X-Technic Remote-Local": srv.localKey],
             on: mainPort
         )
         XCTAssertEqual(localResp.status, 200)
@@ -227,7 +227,7 @@ final class PeersAuthTests: XCTestCase {
     }
 
     func testConcurrentDiscoveryPreservesEachCallersRecentPeersAndNodes() async throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("TailRemote-peer-discovery-\(UUID())")
+        root = FileManager.default.temporaryDirectory.appendingPathComponent("Technic Remote-peer-discovery-\(UUID())")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let cache = root.appendingPathComponent("settings.json")
         let probing = try XCTUnwrap(TSAccess.Node(dictionary: [
@@ -269,7 +269,7 @@ final class PeersAuthTests: XCTestCase {
     }
 
     func testPeersRefreshQueryBypassesFiveSecondCache() async throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("TailRemote-peers-refresh-\(UUID())")
+        root = FileManager.default.temporaryDirectory.appendingPathComponent("Technic Remote-peers-refresh-\(UUID())")
         let webRoot = root.appendingPathComponent("web")
         try FileManager.default.createDirectory(at: webRoot, withIntermediateDirectories: true)
         try Data("<html></html>".utf8).write(to: webRoot.appendingPathComponent("index.html"))
@@ -327,7 +327,7 @@ final class PeersAuthTests: XCTestCase {
             let resp = try request(
                 path,
                 hostHeader: "127.0.0.1:\(mainPort)",
-                headers: ["X-TailRemote-Local": srv.localKey],
+                headers: ["X-Technic Remote-Local": srv.localKey],
                 on: mainPort
             )
             XCTAssertEqual(resp.status, 200)

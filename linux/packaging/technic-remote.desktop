@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Technic Remote
+Comment=Zero-client remote desktop over Tailscale
+Exec=/usr/bin/technic-remote panel
+Icon=technic-remote
+StartupWMClass=technic-remote
+Terminal=false
+Categories=Network;RemoteAccess;

@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
 static void sd_bus_read_variant_str(sd_bus_message *m, char *out, size_t cap) {
     const char *val = NULL;
     if (sd_bus_message_enter_container(m, 'v', "s") > 0) {

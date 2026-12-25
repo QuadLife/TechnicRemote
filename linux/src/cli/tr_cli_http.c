@@ -37,7 +37,7 @@ bool tr_cli_parse_int_strict(const char *s, int *out) {
 }
 
 uint16_t tr_cli_host_port(void) {
-    const char *env = getenv("TAILREMOTE_HOST_PORT");
+    const char *env = getenv("TECHNIC_REMOTE_HOST_PORT");
     int p = 0;
     if (env && env[0] && tr_cli_parse_int_strict(env, &p) && p > 0 && p <= 65535) {
         return (uint16_t)p;

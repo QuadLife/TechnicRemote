@@ -15,7 +15,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#ifdef TAILREMOTE_HAS_PIPEWIRE
+#ifdef TECHNIC_REMOTE_HAS_PIPEWIRE
 #include <pipewire/pipewire.h>
 #include <spa/buffer/buffer.h>
 #include <spa/buffer/meta.h>
@@ -30,7 +30,7 @@ _Static_assert((uint32_t)TR_PW_SPA_FMT_RGBA == (uint32_t)SPA_VIDEO_FORMAT_RGBA, 
 _Static_assert((uint32_t)TR_PW_SPA_FMT_BGRA == (uint32_t)SPA_VIDEO_FORMAT_BGRA, "SPA BGRA mismatch");
 #endif
 
-#ifdef TAILREMOTE_HAS_PIPEWIRE
+#ifdef TECHNIC_REMOTE_HAS_PIPEWIRE
 
 #include "tr_capture_pipewire_internal.h"
 
@@ -418,7 +418,7 @@ tr_capture_pw_t *tr_capture_pw_create_ex(tr_portal_session_t *portal, uint32_t n
     pw->cursor.shapes = malloc(sizeof(*pw->cursor.shapes));
     if (pw->cursor.shapes) tr_cursor_hash_load(pw->cursor.shapes, &pw->theme);
 
-    pw->loop = pw_thread_loop_new("tailremote-pw-cap", NULL);
+    pw->loop = pw_thread_loop_new("technic-remote-pw-cap", NULL);
     if (!pw->loop) {
         close(pw_fd);
         tr_pw_cursor_state_destroy(&pw->cursor);
@@ -449,7 +449,7 @@ tr_capture_pw_t *tr_capture_pw_create_ex(tr_portal_session_t *portal, uint32_t n
         PW_KEY_MEDIA_CATEGORY, "Capture",
         PW_KEY_MEDIA_ROLE, "Screen",
         NULL);
-    pw->stream = pw_stream_new(pw->core, "tailremote-screencast", props);
+    pw->stream = pw_stream_new(pw->core, "technic-remote-screencast", props);
     if (!pw->stream) {
         goto fail_locked;
     }
@@ -773,4 +773,4 @@ void tr_capture_pw_request_settle(tr_capture_pw_t *pw) { (void)pw; }
 
 void tr_capture_pw_destroy(tr_capture_pw_t *pw) { (void)pw; }
 
-#endif /* TAILREMOTE_HAS_PIPEWIRE */
+#endif /* TECHNIC_REMOTE_HAS_PIPEWIRE */

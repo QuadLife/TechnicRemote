@@ -1,4 +1,4 @@
-#ifdef TAILREMOTE_HAS_PIPEWIRE
+#ifdef TECHNIC_REMOTE_HAS_PIPEWIRE
 #include "capture/tr_capture_pipewire_internal.h"
 #include <spa/param/video/format-utils.h>
 #include <spa/pod/filter.h>

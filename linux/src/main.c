@@ -25,8 +25,8 @@
 #include <time.h>
 #include <unistd.h>
 
-#ifndef TAILREMOTE_VERSION
-#define TAILREMOTE_VERSION "2.0.0"
+#ifndef TECHNIC_REMOTE_VERSION
+#define TECHNIC_REMOTE_VERSION "2.0.0"
 #endif
 
 static volatile sig_atomic_t g_stop = 0;
@@ -49,8 +49,8 @@ static void resolve_default_web_dir(char *out, size_t cap) {
     const char *candidates[] = {
         "web",
         "../web",
-        "/usr/share/tailremote/web",
-        "/usr/local/share/tailremote/web",
+        "/usr/share/technic-remote/web",
+        "/usr/local/share/technic-remote/web",
     };
     for (size_t i = 0; i < sizeof(candidates) / sizeof(candidates[0]); ++i) {
         if (dir_has_index(candidates[i])) {
@@ -63,25 +63,25 @@ static void resolve_default_web_dir(char *out, size_t cap) {
 
 static void print_help(void) {
     printf(
-        "TailRemote %s (Linux / Omarchy native host)\n\n"
+        "Technic Remote %s (Linux / Omarchy native host)\n\n"
         "Usage:\n"
-        "  tailremote                         Open the native Wayland Hub UI (or 'up' when headless)\n"
-        "  tailremote start                   Start tailremote-host.service and wait until ready\n"
-        "  tailremote stop                    Stop the running TailRemote host\n"
-        "  tailremote status                  Show host status, URL, displays, and diagnostics\n"
-        "  tailremote direct on [--port N]    Enable Direct Network (LAN / VPN) listener\n"
-        "  tailremote direct off              Disable Direct Network listener\n"
-        "  tailremote direct rotate-token     Generate a new Direct Network access token\n"
-        "  tailremote direct port <N>         Set Direct Network listener port\n"
-        "  tailremote direct status           Show Direct Network status and share URLs\n"
-        "  tailremote direct token            Print the Direct Network access token\n"
-        "  tailremote update [--check]        Check for updates and install if available\n"
-        "  tailremote wake <peer|mac> [--broadcast <ip>]\n"
+        "  technic-remote                         Open the native Wayland Hub UI (or 'up' when headless)\n"
+        "  technic-remote start                   Start technic-remote-host.service and wait until ready\n"
+        "  technic-remote stop                    Stop the running Technic Remote host\n"
+        "  technic-remote status                  Show host status, URL, displays, and diagnostics\n"
+        "  technic-remote direct on [--port N]    Enable Direct Network (LAN / VPN) listener\n"
+        "  technic-remote direct off              Disable Direct Network listener\n"
+        "  technic-remote direct rotate-token     Generate a new Direct Network access token\n"
+        "  technic-remote direct port <N>         Set Direct Network listener port\n"
+        "  technic-remote direct status           Show Direct Network status and share URLs\n"
+        "  technic-remote direct token            Print the Direct Network access token\n"
+        "  technic-remote update [--check]        Check for updates and install if available\n"
+        "  technic-remote wake <peer|mac> [--broadcast <ip>]\n"
         "                                     Send Wake-on-LAN packet to an offline peer or MAC\n"
-        "  tailremote panel [options]         Open the native Wayland / Omarchy Hub UI\n"
-        "  tailremote up [options]            Run the TailRemote host server in the foreground\n"
-        "  tailremote --version, -v           Print version\n"
-        "  tailremote --help, -h              Show this help\n\n"
+        "  technic-remote panel [options]         Open the native Wayland / Omarchy Hub UI\n"
+        "  technic-remote up [options]            Run the Technic Remote host server in the foreground\n"
+        "  technic-remote --version, -v           Print version\n"
+        "  technic-remote --help, -h              Show this help\n\n"
         "Options for 'panel':\n"
         "  --port <N>                         Local host HTTP port to query (default: 7442)\n"
         "  --theme <colors.toml>              Override Omarchy theme palette file\n"
@@ -96,8 +96,8 @@ static void print_help(void) {
         "  --token <TOKEN>                    Custom token for --direct mode\n"
         "  --no-serve                         Do not run 'tailscale serve --bg'\n"
         "  --allow-local                      Allow WebRTC offers from 127.0.0.1 (testing)\n\n"
-        "Troubleshooting & agent guide: https://tailremote.com/SKILL.md\n",
-        TAILREMOTE_VERSION);
+        "Troubleshooting & agent guide: https://technic-remote.com/SKILL.md\n",
+        TECHNIC_REMOTE_VERSION);
 }
 
 typedef enum {
@@ -230,7 +230,7 @@ static bool has_executable_in_path(const char *name) {
 }
 
 static const char *probe_pipewire_state(void) {
-#ifndef TAILREMOTE_HAS_PIPEWIRE
+#ifndef TECHNIC_REMOTE_HAS_PIPEWIRE
     return "disabled";
 #else
     const char *remote = getenv("PIPEWIRE_REMOTE");
@@ -304,7 +304,7 @@ static void print_local_diagnostics(void) {
     const char *portal_state = tr_diag_probe_portal();
     printf("Subsystems: pipewire=%s, portal=%s, wl-clipboard=%s\n",
            pw_state, portal_state, has_wl_clip ? "ok" : "missing");
-    printf("Logs:       journalctl --user -u tailremote-host.service -n 50 --no-pager\n");
+    printf("Logs:       journalctl --user -u technic-remote-host.service -n 50 --no-pager\n");
 }
 
 static void append_meta(char *buf, size_t cap, size_t *len, const char *part) {
@@ -345,11 +345,11 @@ static int cmd_status(int argc, char **argv) {
     status_query_err_t qerr = STATUS_Q_OK;
     tr_jv_t *root = query_local_status(port, &qerr);
 
-    printf("TailRemote %s (%s)\n", TAILREMOTE_VERSION, detect_platform_tag(root));
+    printf("Technic Remote %s (%s)\n", TECHNIC_REMOTE_VERSION, detect_platform_tag(root));
 
     if (!root) {
         if (qerr == STATUS_Q_NOT_RUNNING) {
-            printf("Status:     Not running (start with: systemctl --user start tailremote-host.service)\n");
+            printf("Status:     Not running (start with: systemctl --user start technic-remote-host.service)\n");
         } else if (qerr == STATUS_Q_TIMEOUT) {
             printf("Status:     Unresponsive (timed out querying 127.0.0.1:%u/api/status)\n", (unsigned)port);
         } else {
@@ -564,7 +564,7 @@ static int cmd_up(int argc, char **argv) {
 
     tr_host_t *host = tr_host_create(&cfg);
     if (!host) {
-        fprintf(stderr, "Failed to initialize TailRemote host\n");
+        fprintf(stderr, "Failed to initialize Technic Remote host\n");
         return 1;
     }
     if (tr_host_start(host) != 0) {
@@ -573,7 +573,7 @@ static int cmd_up(int argc, char **argv) {
         return 1;
     }
 
-    printf("TailRemote %s running\n", TAILREMOTE_VERSION);
+    printf("Technic Remote %s running\n", TECHNIC_REMOTE_VERSION);
     printf("  Local HTTP: http://%s:%u\n",
            cfg.direct_mode ? "0.0.0.0" : "127.0.0.1",
            (unsigned)tr_host_http_port(host));
@@ -589,7 +589,7 @@ static int cmd_up(int argc, char **argv) {
         nanosleep(&ts, NULL);
     }
 
-    printf("\nShutting down TailRemote...\n");
+    printf("\nShutting down Technic Remote...\n");
     tr_host_destroy(host);
     return 0;
 }
@@ -673,7 +673,7 @@ int main(int argc, char **argv) {
         return cmd_up(0, NULL);
     }
     if (strcmp(argv[1], "--version") == 0 || strcmp(argv[1], "-v") == 0) {
-        printf("tailremote %s (%s)\n", TAILREMOTE_VERSION, detect_platform_tag(NULL));
+        printf("technic-remote %s (%s)\n", TECHNIC_REMOTE_VERSION, detect_platform_tag(NULL));
         return 0;
     }
     if (strcmp(argv[1], "help") == 0 || strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0) {

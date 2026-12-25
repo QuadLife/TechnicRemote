@@ -404,6 +404,18 @@ tailrtc_t *tr_host_create_rtc(tr_session_t *s) {
     rcfg.mtu = 1200;
     rcfg.tailscale_only = (!s->direct && !s->host->cfg.allow_local_offer) ? 1 : 0;
 
+    /* Technic Direct: when the session can reach non-Tailscale peers (direct/LAN
+     * mode), gather a public srflx candidate so the media works across the
+     * Internet without a VPN. Override with TECHNIC_REMOTE_STUN=host:port,
+     * or disable entirely with TECHNIC_REMOTE_STUN=off. */
+    const char *stun = getenv("TECHNIC_REMOTE_STUN");
+    if (stun && (strcmp(stun, "off") == 0 || strcmp(stun, "-") == 0)) {
+        stun = NULL;
+    } else if (!stun || !stun[0]) {
+        stun = (s->direct || s->host->cfg.allow_local_offer) ? "stun.l.google.com:19302" : NULL;
+    }
+    rcfg.stun_server = stun;
+
     return tailrtc_create(&rcfg);
 }
 

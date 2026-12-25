@@ -53,9 +53,9 @@ let mbedtlsSSLLib = dtlsServerOnly
     : "\(mbedtlsPrefix)/lib/libmbedtls.a"
 
 let package = Package(
-    name: "TailRemote",
+    name: "Technic Remote",
     platforms: [.macOS(.v13)],
-    products: [.executable(name: "TailRemote", targets: ["TailRemote"])],
+    products: [.executable(name: "Technic Remote", targets: ["Technic Remote"])],
     targets: [
         .target(
             name: "CTailRTC",
@@ -73,7 +73,7 @@ let package = Package(
             ]
         ),
         .target(name: "VirtualDisplay", linkerSettings: [.linkedFramework("CoreGraphics"), .linkedFramework("Foundation")]),
-        .executableTarget(name: "TailRemote", dependencies: ["CTailRTC", "VirtualDisplay"]),
-        .testTarget(name: "HostHTTPServerTests", dependencies: ["TailRemote"])
+        .executableTarget(name: "Technic Remote", dependencies: ["CTailRTC", "VirtualDisplay"]),
+        .testTarget(name: "HostHTTPServerTests", dependencies: ["Technic Remote"])
     ]
 )

@@ -2,15 +2,15 @@
 
 <br />
 
-<img src="docs/assets/logo.png" width="88" height="88" alt="TailRemote" />
+<img src="docs/assets/logo.png" width="88" height="88" alt="Technic Remote" />
 
-# TailRemote
+# Technic Remote
 
 **The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux) over Tailscale & LAN.**
 
-**[Native Apps: iPad, Android, Desktop & Steam Deck (via Steam) · Join TestFlight →](https://tailremote.com/apps)**
+**[Native Apps: iPad, Android, Desktop & Steam Deck (via Steam) · Join TestFlight →](https://technic-remote.com/apps)**
 
-**[Website](https://tailremote.com)** &nbsp;·&nbsp; **[Docs](https://tailremote.com/docs)** &nbsp;·&nbsp; **[#1 Benchmark](https://tailremote.com/blog/fastest-remote-desktop-benchmark)** &nbsp;·&nbsp; **[Mac Benchmark](https://tailremote.com/blog/best-remote-desktop-for-mac-benchmark)** &nbsp;·&nbsp; **[Support](https://buymeacoffee.com/lewisorton)**
+**[Website](https://technic-remote.com)** &nbsp;·&nbsp; **[Docs](https://technic-remote.com/docs)** &nbsp;·&nbsp; **[#1 Benchmark](https://technic-remote.com/blog/fastest-remote-desktop-benchmark)** &nbsp;·&nbsp; **[Mac Benchmark](https://technic-remote.com/blog/best-remote-desktop-for-mac-benchmark)** &nbsp;·&nbsp; **[Support](https://buymeacoffee.com/technic-informatique)**
 
 <sub>
 <b>English</b> ·
@@ -29,7 +29,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg" />
-  <img src="docs/assets/hero-dark.svg" width="900" alt="TailRemote: under-0.5 MB native macOS, Windows, and Linux (Wayland) remote desktop host streaming 120fps hardware HEVC via P2P WebRTC to any browser over Tailscale or LAN" />
+  <img src="docs/assets/hero-dark.svg" width="900" alt="Technic Remote: under-0.5 MB native macOS, Windows, and Linux (Wayland) remote desktop host streaming 120fps hardware HEVC via P2P WebRTC to any browser over Tailscale or LAN" />
 </picture>
 
 </div>
@@ -38,7 +38,7 @@
 
 > Every modern browser already decodes hardware HEVC over WebRTC. Your devices already share an encrypted WireGuard tunnel. Yet remote desktop software still demands 100 MB Electron clients, cloud accounts, and third-party relays.
 >
-> **TailRemote is the missing 0.5 MB native host.** Install it on macOS, Windows, or Linux (Wayland), open a link or scan a QR code on any desktop, iPad, or phone, and your screen is right there - at up to 120fps, peer-to-peer.
+> **Technic Remote is the missing 0.5 MB native host.** Install it on macOS, Windows, or Linux (Wayland), open a link or scan a QR code on any desktop, iPad, or phone, and your screen is right there - at up to 120fps, peer-to-peer.
 
 <br />
 
@@ -48,10 +48,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-apps-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/bench-apps-light.svg" />
-  <img src="docs/assets/bench-apps-dark.svg" width="900" alt="TailRemote 9-App Benchmark (240 ms RTT)" />
+  <img src="docs/assets/bench-apps-dark.svg" width="900" alt="Technic Remote 9-App Benchmark (240 ms RTT)" />
 </picture>
 
-<sub>**[▶ 4K60 Video](https://www.youtube.com/watch?v=Bq3B-bukrRM)** · **[Full Report](https://tailremote.com/blog/fastest-remote-desktop-benchmark)** · **[Mac Benchmark](https://tailremote.com/blog/best-remote-desktop-for-mac-benchmark)** · **[Benchmark Repo](https://github.com/LewisOrton/remote-desktop-benchmark)**</sub>
+<sub>**[▶ 4K60 Video](https://www.youtube.com/watch?v=Bq3B-bukrRM)** · **[Full Report](https://technic-remote.com/blog/fastest-remote-desktop-benchmark)** · **[Mac Benchmark](https://technic-remote.com/blog/best-remote-desktop-for-mac-benchmark)** · **[Benchmark Repo](https://github.com/LewisOrton/remote-desktop-benchmark)**</sub>
 </div>
 
 <br />
@@ -61,22 +61,41 @@
 Ask your agent to install it:
 
 ```text
-Read https://tailremote.com/SKILL.md and install TailRemote on this machine
+Read https://technic-remote.com/SKILL.md and install Technic Remote on this machine
 ```
 
 Or, if you prefer the traditional way:
 
 | Platform | Download |
 | :--- | :--- |
-| **macOS** · 14.0+ (Apple Silicon) | [TailRemote-arm64.dmg](https://github.com/LewisOrton/tailremote/releases/latest/download/TailRemote-arm64.dmg) (0.50 MB) · [R2 Mirror](https://dl.tailremote.com/releases/latest/TailRemote-arm64.dmg) |
-| **Windows** · 10 / 11 (x64) | [TailRemote-windows-x64-setup.exe](https://github.com/LewisOrton/tailremote/releases/latest/download/TailRemote-windows-x64-setup.exe) (0.53 MB) · [Portable .zip](https://github.com/LewisOrton/tailremote/releases/latest/download/TailRemote-windows-x64.zip) · [R2 Mirror](https://dl.tailremote.com/releases/latest/TailRemote-windows-x64-setup.exe) |
-| **Linux** · Wayland ([Support Matrix](linux/README.md)) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/LewisOrton/tailremote/releases/latest) (~0.32 MB) |
+| **macOS** · 14.0+ (Apple Silicon) | [TechnicRemote-arm64.dmg](https://github.com/technic-informatique/technic-remote/releases/latest/download/TechnicRemote-arm64.dmg) (0.50 MB) |
+| **Windows** · 10 / 11 (x64) | [TechnicRemote-windows-x64-setup.exe](https://github.com/technic-informatique/technic-remote/releases/latest/download/TechnicRemote-windows-x64-setup.exe) (0.53 MB) · [Portable .zip](https://github.com/technic-informatique/technic-remote/releases/latest/download/TechnicRemote-windows-x64.zip) |
+| **Linux** · Wayland ([Support Matrix](linux/README.md)) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/technic-informatique/technic-remote/releases/latest) (~0.32 MB) |
 
-1. **Install the host** on the machine you want to control - on macOS, drag **TailRemote.app** to `/Applications` and grant **Screen Recording** & **Accessibility**; on Windows, run the single-file installer (see [windows/README.md](windows/README.md)); on Linux (Wayland), install the `.pkg.tar.zst` or `.deb` package and enable `tailremote-host.service` (see [linux/README.md](linux/README.md) for the full support matrix).
-2. **Enable HTTPS Certificates** in your [Tailscale Admin Console](https://login.tailscale.com/admin/dns) - or switch TailRemote to **LAN / VPN** mode for local networks, Headscale, NetBird, ZeroTier, or custom WireGuard.
-3. **Connect** by opening `https://<your-machine>.ts.net:7443` in any browser or scanning the QR code in TailRemote - no TailRemote viewer app needed (in Tailscale mode, your viewing device needs tailnet access; in LAN / VPN mode, open directly).
+1. **Install the host** on the machine you want to control - on macOS, drag **Technic Remote.app** to `/Applications` and grant **Screen Recording** & **Accessibility**; on Windows, run the single-file installer (see [windows/README.md](windows/README.md)); on Linux (Wayland), install the `.pkg.tar.zst` or `.deb` package and enable `technic-remote-host.service` (see [linux/README.md](linux/README.md) for the full support matrix).
+2. **Enable HTTPS Certificates** in your [Tailscale Admin Console](https://login.tailscale.com/admin/dns) - or switch Technic Remote to **LAN / VPN** mode for local networks, Headscale, NetBird, ZeroTier, or custom WireGuard.
+3. **Connect** by opening `https://<your-machine>.ts.net:7443` in any browser or scanning the QR code in Technic Remote - no Technic Remote viewer app needed (in Tailscale mode, your viewing device needs tailnet access; in LAN / VPN mode, open directly).
 
 > **Restrictive Tailscale grants / firewalls:** the web UI uses `tcp:7443`, while WebRTC media uses ephemeral peer-to-peer UDP (`udp:*`). Allow both from viewer to host so ICE does not stall at `checking`.
+
+## Technic Direct - assistance hors réseau local par ID unique
+
+**Technic Direct** est le mode pensé pour l'assistance client de Technic Informatique :
+le client n'est pas sur votre réseau, n'a ni Tailscale ni VPN, et vous n'ouvrez
+aucun port sur sa box.
+
+1. **Chez le client** : le mode Direct de l'hôte est actif (`technic-remote direct on`) et le connecteur
+   `node technic-direct/connector.mjs --relay <relais>:8444 --tls` ouvre une connexion **sortante**
+   vers votre relais. La machine reçoit un **ID unique** (`TIC-XXXXXX`), conservé après redémarrage.
+2. **Chez le technicien** : ouvrez la page du relais, saisissez l'ID du client, la session s'ouvre
+   dans le navigateur - l'interface web et la signalisation WebRTC traversent le relais,
+   le flux d'écran reste en **pair-à-pair** (adresse publique obtenue via STUN, candidat `srflx`).
+
+Le serveur relais (`technic-direct/relay-server.mjs`) est un simple script Node.js ≥ 18 sans
+dépendance : TLS (Let's Encrypt), jeton d'enregistrement des hôtes et page d'accueil personnalisée
+« Technic Remote - Assistance à distance Technic Informatique ». Guide complet :
+[technic-direct/README.md](technic-direct/README.md).
+
 
 <br />
 
@@ -86,14 +105,14 @@ Or, if you prefer the traditional way:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/compare-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/compare-light.svg" />
-  <img src="docs/assets/compare-dark.svg" width="800" alt="TailRemote feature comparison matrix against TeamViewer, RustDesk, Parsec, and Moonlight + Sunshine: 0.5 MB native host, any browser viewer without an app, no vendor account or paywall, 120fps hardware HEVC, built-in virtual display and screen match, remote unlock, agent-friendly CLI and SKILL.md, Linux Wayland host, and 3-OS HDR10" />
+  <img src="docs/assets/compare-dark.svg" width="800" alt="Technic Remote feature comparison matrix against TeamViewer, RustDesk, Parsec, and Moonlight + Sunshine: 0.5 MB native host, any browser viewer without an app, no vendor account or paywall, 120fps hardware HEVC, built-in virtual display and screen match, remote unlock, agent-friendly CLI and SKILL.md, Linux Wayland host, and 3-OS HDR10" />
 </picture>
 </div>
 
 <details>
 <summary>View full text comparison table</summary>
 
-| | **TailRemote** | TeamViewer | RustDesk | Parsec | Moonlight + Sunshine |
+| | **Technic Remote** | TeamViewer | RustDesk | Parsec | Moonlight + Sunshine |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Browser viewer (no viewer app)** | **Any browser** | Paid / account | Pro / preview | Chromium (Windows hosts) | No |
 | **Host size** | **~0.5 MB** (macOS / Win / Linux) | 65–200 MB | 26–89 MB | 50–120 MB installed (3–5 MB downloader) | 10–43 MB (Sunshine) |
@@ -118,19 +137,19 @@ Or, if you prefer the traditional way:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/arch-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/arch-light.svg" />
-  <img src="docs/assets/arch-dark.svg" width="900" alt="TailRemote zero-relay P2P architecture: any browser connects directly to the macOS, Windows, or Linux host via WebRTC DTLS/SRTP over Tailscale WireGuard or LAN with no cloud server" />
+  <img src="docs/assets/arch-dark.svg" width="900" alt="Technic Remote zero-relay P2P architecture: any browser connects directly to the macOS, Windows, or Linux host via WebRTC DTLS/SRTP over Tailscale WireGuard or LAN with no cloud server" />
 </picture>
 <br /><br />
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/stack-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/stack-light.svg" />
-  <img src="docs/assets/stack-dark.svg" width="900" alt="TailRemote zero-framework native stack: ScreenCaptureKit, DXGI, and Wayland/PipeWire capture; VideoToolbox, NVENC/AMF/QSV, and VA-API HEVC encoding; and custom TailRTC without Electron or Qt" />
+  <img src="docs/assets/stack-dark.svg" width="900" alt="Technic Remote zero-framework native stack: ScreenCaptureKit, DXGI, and Wayland/PipeWire capture; VideoToolbox, NVENC/AMF/QSV, and VA-API HEVC encoding; and custom TailRTC without Electron or Qt" />
 </picture>
 <br /><br />
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://tailremote.com/api/size-history.svg?theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://tailremote.com/api/size-history.svg?theme=light" />
-  <img src="https://tailremote.com/api/size-history.svg?theme=dark" width="900" alt="TailRemote release binary size history chart: signed macOS .dmg, Windows setup.exe, and Linux packages tracked against the 500 KB ceiling across releases" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://technic-remote.com/api/size-history.svg?theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://technic-remote.com/api/size-history.svg?theme=light" />
+  <img src="https://technic-remote.com/api/size-history.svg?theme=dark" width="900" alt="Technic Remote release binary size history chart: signed macOS .dmg, Windows setup.exe, and Linux packages tracked against the 500 KB ceiling across releases" />
 </picture>
 </div>
 
@@ -209,14 +228,14 @@ All three hosts replace third-party HTTP libraries (`FlyingFox 0.27.1` on macOS,
 
 ## CLI & AI Agents
 
-macOS, Windows, and Linux ship a clean `tailremote` CLI with plain-text output for humans and AI agents (see [SKILL.md](SKILL.md)):
+macOS, Windows, and Linux ship a clean `technic-remote` CLI with plain-text output for humans and AI agents (see [SKILL.md](SKILL.md)):
 
 ```sh
-tailremote start                                           # Start host silently & print URL (Linux: tailremote up)
-tailremote status                                          # URL, displays, permissions, active sessions & peers
-tailremote wake <peer|mac>                                 # Wake a sleeping peer over LAN or Tailnet relay (macOS / Windows)
-tailremote display add --width 1920 --height 1080 --hidpi  # Create a 2x HiDPI virtual display (macOS)
-tailremote stop                                            # Stop host (Linux: systemctl --user stop tailremote-host.service)
+technic-remote start                                           # Start host silently & print URL (Linux: technic-remote up)
+technic-remote status                                          # URL, displays, permissions, active sessions & peers
+technic-remote wake <peer|mac>                                 # Wake a sleeping peer over LAN or Tailnet relay (macOS / Windows)
+technic-remote display add --width 1920 --height 1080 --hidpi  # Create a 2x HiDPI virtual display (macOS)
+technic-remote stop                                            # Stop host (Linux: systemctl --user stop technic-remote-host.service)
 ```
 
 <details>
@@ -227,7 +246,7 @@ tailremote stop                                            # Stop host (Linux: s
 ```sh
 # macOS (Swift 5.10+ / Xcode Command Line Tools)
 ./macos/install.sh
-open ~/Applications/TailRemote.app
+open ~/Applications/Technic Remote.app
 
 # Windows (CMake 3.24+ / Visual Studio 2022 Build Tools)
 .\windows\build.ps1 -Architecture x64
@@ -245,7 +264,7 @@ See **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)** for Apple notarization (`maco
 
 ## Philosophy
 
-TailRemote is an **opinionated, open-source** (not open-contribution) project maintained clean-room, so external pull requests and suggested code patches or implementations are not needed or accepted (PRs are closed automatically). What genuinely helps is opening an [Issue](https://github.com/LewisOrton/tailremote/issues) with clear bug reports and reproduction steps, test cases, real-world diagnostics (including `tailremote status`), or feature and design directions.
+Technic Remote is an **opinionated, open-source** (not open-contribution) project maintained clean-room, so external pull requests and suggested code patches or implementations are not needed or accepted (PRs are closed automatically). What genuinely helps is opening an [Issue](https://github.com/LewisOrton/technic-remote/issues) with clear bug reports and reproduction steps, test cases, real-world diagnostics (including `technic-remote status`), or feature and design directions.
 
 <br />
 
@@ -253,9 +272,9 @@ TailRemote is an **opinionated, open-source** (not open-contribution) project ma
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://tailremote.com/api/stars.svg?theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://tailremote.com/api/stars.svg?theme=light" />
-  <img src="https://tailremote.com/api/stars.svg?theme=dark" width="900" alt="TailRemote GitHub Star History chart" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://technic-remote.com/api/stars.svg?theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://technic-remote.com/api/stars.svg?theme=light" />
+  <img src="https://technic-remote.com/api/stars.svg?theme=dark" width="900" alt="Technic Remote GitHub Star History chart" />
 </picture>
 </div>
 
@@ -263,9 +282,9 @@ TailRemote is an **opinionated, open-source** (not open-contribution) project ma
 
 ## Support
 
-If TailRemote replaced a paid remote desktop subscription or saved you a headache, consider supporting ongoing development:
+If Technic Remote replaced a paid remote desktop subscription or saved you a headache, consider supporting ongoing development:
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20TailRemote-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/lewisorton)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Technic Remote-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/technic-informatique)
 
 ---
 
@@ -273,7 +292,7 @@ If TailRemote replaced a paid remote desktop subscription or saved you a headach
 
 <sub>
 Licensed under <a href="LICENSE">AGPL-3.0</a> · <a href="SECURITY.md">Security</a> · <a href="THIRD_PARTY_LICENSES.md">Third-Party Licenses</a> · Not affiliated with Tailscale Inc.<br />
-Built by <a href="https://lewiso.com/about">Lewis Orton</a> · <a href="https://x.com/mumblinglewis">X (@mumblinglewis)</a> · <a href="https://buymeacoffee.com/lewisorton">Support</a>
+Built by <a href="https://lewiso.com/about">Lewis Orton</a> · <a href="https://x.com/mumblinglewis">X (@mumblinglewis)</a> · <a href="https://buymeacoffee.com/technic-informatique">Support</a>
 </sub>
 
 </div>

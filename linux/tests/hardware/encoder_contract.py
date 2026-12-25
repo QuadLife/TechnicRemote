@@ -14,7 +14,7 @@ def run(args):
 
 if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
     sys.exit(77)
-with tempfile.TemporaryDirectory(prefix="tailremote-color-") as folder:
+with tempfile.TemporaryDirectory(prefix="technic-remote-color-") as folder:
     folder = pathlib.Path(folder)
     for mode in (1, 2, 0, 3):
         pixels = 512 * 256

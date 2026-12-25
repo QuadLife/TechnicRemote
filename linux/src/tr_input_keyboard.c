@@ -205,7 +205,7 @@ static void keyboard_handle_keymap(void *data, struct wl_keyboard *kbd,
         return;
     }
 
-    static const char unicode_tag[] = "xkb_symbols \"tailremote_unicode\"";
+    static const char unicode_tag[] = "xkb_symbols \"technic-remote_unicode\"";
     const bool temporary = memmem(mapped, size, unicode_tag, sizeof(unicode_tag) - 1u) != NULL;
     const int rc = temporary ? 0 :
         tr_xkb_load_keymap(&in->xkb, (const char *)mapped, size, in->pressed_keys);
@@ -286,7 +286,7 @@ static int upload_keymap(struct tr_input *in, const char *src, size_t size) {
     if (!in || !in->vkbd) {
         return -1;
     }
-    int fd = memfd_create("tailremote-xkb-keymap", MFD_CLOEXEC);
+    int fd = memfd_create("technic-remote-xkb-keymap", MFD_CLOEXEC);
     if (fd < 0) {
         return -1;
     }

@@ -1,7 +1,7 @@
 import CTailRTC
 import Foundation
 import XCTest
-@testable import TailRemote
+@testable import Technic Remote
 
 final class AudioPacketContractTests: XCTestCase {
     func testStereoEncoderPacketContinuity() throws {

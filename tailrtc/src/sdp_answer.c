@@ -228,6 +228,22 @@ static int append_candidates_once(char *buf,
                 return -1;
             }
         }
+        /* Server-reflexive (public) candidate gathered via the configured STUN
+         * server — lets peers on the Internet reach this host directly
+         * (Technic Direct by unique ID). Lower priority than host candidates. */
+        if (params->srflx_ip && params->srflx_ip[0] != '\0' && params->srflx_port != 0) {
+            uint32_t srflx_prio = 1694498815u;
+            if (append_fmt(buf, cap, pos,
+                           "a=candidate:%zu 1 udp %u %s %u typ srflx raddr %s rport %u generation 0\r\n",
+                           (size_t)(params->host_ip_count + 1),
+                           (unsigned)srflx_prio,
+                           params->srflx_ip,
+                           (unsigned)params->srflx_port,
+                           params->host_ips[0],
+                           (unsigned)answer_port) != 0) {
+                return -1;
+            }
+        }
     }
     return append_fmt(buf, cap, pos, "a=end-of-candidates\r\n");
 }

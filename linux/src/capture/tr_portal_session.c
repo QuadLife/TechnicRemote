@@ -31,7 +31,7 @@ bool tr_portal_token_path(char *out, size_t cap) {
     if (!out || cap == 0) {
         return false;
     }
-    const char *override = getenv("TAILREMOTE_PORTAL_TOKEN_PATH");
+    const char *override = getenv("TECHNIC_REMOTE_PORTAL_TOKEN_PATH");
     if (override && override[0]) {
         int n = snprintf(out, cap, "%s", override);
         return n > 0 && (size_t)n < cap;
@@ -69,7 +69,7 @@ void tr_portal_token_clear(void) {
     tr_portal_token_clear_at(path);
 }
 
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
 
 static atomic_uint_fast64_t g_req_seq = 1;
 
@@ -431,7 +431,7 @@ static int on_portal_session_closed(sd_bus_message *m, void *userdata, sd_bus_er
     return 0;
 }
 
-#endif /* TAILREMOTE_HAS_SDBUS */
+#endif /* TECHNIC_REMOTE_HAS_SDBUS */
 
 static uint64_t pack_stream_size(uint32_t w, uint32_t h) {
     return ((uint64_t)w << 32) | (uint64_t)h;
@@ -447,7 +447,7 @@ static bool kde_streams_support_eis(const tr_portal_stream_t *streams, size_t co
 }
 
 static tr_portal_session_t *portal_session_open_impl(bool show_cursor, bool virtual_display, tr_portal_startup_t *startup) {
-#ifndef TAILREMOTE_HAS_SDBUS
+#ifndef TECHNIC_REMOTE_HAS_SDBUS
     (void)show_cursor;
     (void)virtual_display;
     (void)startup;
@@ -602,7 +602,7 @@ void tr_portal_session_close(tr_portal_session_t *ps) {
     bool was_open = atomic_exchange(&ps->open, false);
     bool was_revoked = ps->revoked;
     if (was_open && !was_revoked) {
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
         if (ps->bus && ps->session_handle[0]) {
             (void)sd_bus_call_method(ps->bus, TR_PORTAL_DEST, ps->session_handle,
                                      TR_PORTAL_IFACE_SESS, "Close", NULL, NULL, "");
@@ -627,7 +627,7 @@ void tr_portal_session_unref(tr_portal_session_t *ps) {
     }
     tr_portal_session_close(ps);
     tr_portal_eis_close(ps);
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
     if (ps->closed_slot) {
         sd_bus_slot_unref(ps->closed_slot);
         ps->closed_slot = NULL;
@@ -672,7 +672,7 @@ int tr_portal_session_open_pw_fd(tr_portal_session_t *ps) {
             fd = ps->pw_fd;
             ps->pw_fd = -1;
         }
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
         else if (ps->bus && ps->session_handle[0]) {
             fd = portal_step_open_pw_remote(ps->bus, ps->session_handle);
         }

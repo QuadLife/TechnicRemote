@@ -1,4 +1,4 @@
-#ifdef TAILREMOTE_HAS_PIPEWIRE
+#ifdef TECHNIC_REMOTE_HAS_PIPEWIRE
 #include "tr_capture_pipewire_internal.h"
 #include <errno.h>
 #include <stdlib.h>

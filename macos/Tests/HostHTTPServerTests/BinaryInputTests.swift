@@ -1,7 +1,7 @@
 import AppKit
 import Foundation
 import XCTest
-@testable import TailRemote
+@testable import Technic Remote
 
 final class BinaryInputTests: XCTestCase {
     func testDecodeMouseMove() {

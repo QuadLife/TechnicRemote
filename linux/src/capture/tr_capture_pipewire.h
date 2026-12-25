@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#ifdef TAILREMOTE_HAS_PIPEWIRE
+#ifdef TECHNIC_REMOTE_HAS_PIPEWIRE
 #include <spa/param/video/raw.h>
 struct spa_buffer;
 struct spa_fraction;
@@ -149,7 +149,7 @@ void tr_capture_pw_disable_dmabuf(tr_capture_pw_t *pw);
 void tr_capture_pw_request_settle(tr_capture_pw_t *pw);
 void tr_capture_pw_destroy(tr_capture_pw_t *pw);
 
-#ifdef TAILREMOTE_HAS_PIPEWIRE
+#ifdef TECHNIC_REMOTE_HAS_PIPEWIRE
 uint32_t tr_pw_build_hdr_params(struct spa_pod_builder *b, const struct spa_pod **params,
                                  uint32_t fps, bool dmabuf, bool fixated, uint64_t mod,
                                  enum spa_video_format fmt, const struct spa_rectangle *size,

@@ -7,7 +7,7 @@
 #include <sys/mman.h>
 #include <unistd.h>
 
-#ifdef TAILREMOTE_HAS_LIBEI
+#ifdef TECHNIC_REMOTE_HAS_LIBEI
 #include <libei.h>
 
 static const enum ei_device_capability capabilities[TR_EIS_DEVICE_COUNT] = {
@@ -24,7 +24,7 @@ struct tr_eis_absolute_device {
 bool tr_portal_eis_open(tr_portal_session_t *ps) {
     ps->eis = ei_new_sender(NULL);
     if (!ps->eis) return false;
-    ei_configure_name(ps->eis, "TailRemote");
+    ei_configure_name(ps->eis, "Technic Remote");
     sd_bus_error err = SD_BUS_ERROR_NULL;
     sd_bus_message *reply = NULL;
     int r = sd_bus_call_method(ps->bus, TR_PORTAL_DEST, TR_PORTAL_PATH,

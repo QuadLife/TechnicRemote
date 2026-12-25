@@ -1,0 +1,17 @@
+[Unit]
+Description=Technic Direct — connecteur hôte (assistance à distance par ID unique)
+After=network-online.service technic-remote-host.service
+Wants=network-online.service
+
+[Service]
+Type=simple
+# Remplacez RELAY_HOST:PORT par votre relais Technic Direct.
+# L'ID est généré au premier démarrage puis conservé dans ~/.technic-remote/direct.json
+# Pour fixer un ID précis : ajoutez --id TIC-XXXXXX
+ExecStart=/usr/bin/node /usr/share/technic-remote/technic-direct/connector.mjs --relay RELAY_HOST:PORT
+Restart=always
+RestartSec=5
+User=%i
+
+[Install]
+WantedBy=multi-user.target

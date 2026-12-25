@@ -6,44 +6,67 @@
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#09090b" />
     <meta name="apple-itunes-app" content="app-id=6843180609" />
-    <title>TailRemote</title>
-    <link rel="manifest" href="/viewer.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="apple-touch-icon" href="/icon-180.png" />
-    <link rel="stylesheet" href="/style.css" />
-    <link rel="modulepreload" href="/app.js" />
-    <link rel="modulepreload" href="/api.js" />
-    <link rel="modulepreload" href="/codec.js" />
-    <link rel="modulepreload" href="/display-mode.js" />
-    <link rel="modulepreload" href="/display-switcher.js" />
-    <link rel="modulepreload" href="/i18n.js" />
-    <link rel="modulepreload" href="/input.js" />
-    <link rel="modulepreload" href="/input-sender.js" />
-    <link rel="modulepreload" href="/input-soft-keyboard.js" />
-    <link rel="modulepreload" href="/input-touch.js" />
-    <link rel="modulepreload" href="/mobile-ui.js" />
-    <link rel="modulepreload" href="/overlay.js" />
-    <link rel="modulepreload" href="/panel-stream.js" />
-    <link rel="modulepreload" href="/panels.js" />
-    <link rel="modulepreload" href="/presentation-watchdog.js" />
-    <link rel="modulepreload" href="/rtc-stats.js" />
-    <link rel="modulepreload" href="/session.js" />
-    <link rel="modulepreload" href="/transfer.js" />
-    <link rel="modulepreload" href="/transfer-clipboard.js" />
-    <link rel="modulepreload" href="/transfer-queue.js" />
-    <link rel="modulepreload" href="/zoom.js" />
+    <title>Technic Remote - Assistance à distance Technic Informatique</title>
+    <link rel="manifest" href="viewer.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="app.js" />
+    <link rel="modulepreload" href="api.js" />
+    <link rel="modulepreload" href="codec.js" />
+    <link rel="modulepreload" href="display-mode.js" />
+    <link rel="modulepreload" href="display-switcher.js" />
+    <link rel="modulepreload" href="i18n.js" />
+    <link rel="modulepreload" href="input.js" />
+    <link rel="modulepreload" href="input-sender.js" />
+    <link rel="modulepreload" href="input-soft-keyboard.js" />
+    <link rel="modulepreload" href="input-touch.js" />
+    <link rel="modulepreload" href="mobile-ui.js" />
+    <link rel="modulepreload" href="overlay.js" />
+    <link rel="modulepreload" href="panel-stream.js" />
+    <link rel="modulepreload" href="panels.js" />
+    <link rel="modulepreload" href="presentation-watchdog.js" />
+    <link rel="modulepreload" href="rtc-stats.js" />
+    <link rel="modulepreload" href="session.js" />
+    <link rel="modulepreload" href="transfer.js" />
+    <link rel="modulepreload" href="transfer-clipboard.js" />
+    <link rel="modulepreload" href="transfer-queue.js" />
+    <link rel="modulepreload" href="zoom.js" />
     <script>
       if (location.search.includes('token=')) {
         const u = new URL(location.href);
         u.searchParams.delete('token');
         history.replaceState(null, '', u.pathname + u.search + u.hash);
       }
+      // Technic Direct: when served through the relay under /r/<ID>/, rewrite
+      // root-relative URLs (fetch and XHR) so the whole app works unchanged.
+      (function () {
+        const m = location.pathname.match(/^\/r\/[A-Z0-9-]{3,24}(?=\/|$)/);
+        if (!m) return;
+        const base = m[0];
+        window.__trBase = base;
+        const origFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          if (typeof input === 'string') {
+            if (input.charAt(0) === '/') input = base + input;
+          } else if (input && typeof input.url === 'string' && input.url.charAt(0) === '/') {
+            input = new URL(base + input.url, location.href);
+          }
+          return origFetch(input, init);
+        };
+        const origOpen = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          const rest = [].slice.call(arguments, 2);
+          if (typeof url === 'string' && url.charAt(0) === '/') url = base + url;
+          return origOpen.apply(this, [method, url, ...rest]);
+        };
+      })();
       if (!window.__trInitialStatus) {
         window.__trStatusFetch = fetch('/api/status', { cache: 'no-store' });
         window.__trStatusFetch.catch(() => {});
       }
     </script>
-    <script type="module" src="/app.js"></script>
+    <script type="module" src="app.js"></script>
   </head>
   <body class="view-mode">
     <main id="viewer" class="booting">
@@ -137,8 +160,8 @@
       <div id="connection" role="status">
         <div class="connectionCard">
           <div class="connectionBrand">
-            <img src="/icon.svg" alt="" width="24" height="24" />
-            <span>TailRemote</span>
+            <img src="icon.svg" alt="" width="24" height="24" />
+            <span>Technic Remote</span>
           </div>
           <div class="connectionBadge" aria-hidden="true">
             <div class="spinner"></div>

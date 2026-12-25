@@ -173,6 +173,10 @@ typedef struct tailrtc_sdp_answer_params_s {
     uint16_t local_port;
     const char *const *host_ips;
     size_t host_ip_count;
+    /* Optional server-reflexive candidate gathered from a public STUN server
+     * (Technic Direct: direct media across the Internet). NULL disables it. */
+    const char *srflx_ip;
+    uint16_t srflx_port;
 } tailrtc_sdp_answer_params_t;
 
 int tailrtc_sdp_parse_offer(const char *sdp, tailrtc_sdp_offer_t *out);
@@ -201,6 +205,18 @@ typedef struct tailrtc_stun_tx_s {
 } tailrtc_stun_tx_t;
 
 int tailrtc_sockaddr_eq(const struct sockaddr *a, const struct sockaddr *b);
+
+/* Plain RFC 5389 STUN binding (no ICE credentials / MESSAGE-INTEGRITY) against a
+ * public STUN server, used to discover our server-reflexive (public) address.
+ * Sends one Binding Request from `sock`, waits up to `timeout_ms`, validates the
+ * transaction id and parses XOR-MAPPED-ADDRESS. Returns 0 on success. */
+int tailrtc_stun_gather_reflexive(tailrtc_sock_t sock,
+                                  const char *stun_host,
+                                  uint16_t stun_port,
+                                  char *out_ip,
+                                  size_t ip_cap,
+                                  uint16_t *out_port,
+                                  int timeout_ms);
 
 int tailrtc_stun_build_binding_response(const uint8_t tx_id[12],
                                         const struct sockaddr *mapped_addr,
@@ -508,6 +524,12 @@ struct tailrtc_s {
     int wake_pipe[2];
 #endif
     _Atomic int tailscale_only;
+
+    /* Server-reflexive candidate discovered once via the configured public
+     * STUN server (Technic Direct). Empty IP = not gathered / unavailable. */
+    char srflx_ip[64];
+    uint16_t srflx_port;
+    int srflx_done;
 
     char local_ufrag[16];
     char local_pwd[32];

@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 import os
 import XCTest
-@testable import TailRemote
+@testable import Technic Remote
 
 extension HostHTTPServerTests {
     func testTCPResetBetweenUploadReadsCleansFileAndDescriptor() async throws {

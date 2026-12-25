@@ -12,7 +12,7 @@
 #include <sys/prctl.h>
 #include <unistd.h>
 
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
 #include <systemd/sd-bus.h>
 #include <systemd/sd-login.h>
 
@@ -105,7 +105,7 @@ static void *watch_main(void *data) {
 #endif
 
 void tr_host_lock_stop(tr_host_t *host) {
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
     struct tr_host_lock *watch = host->lock_watch;
     if (!watch) return;
     atomic_store(&watch->stop, true);
@@ -126,7 +126,7 @@ void tr_host_lock_stop(tr_host_t *host) {
 #endif
 }
 
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
 static bool session_blocks_capture_on_lock(void) {
     sd_bus *user_bus = NULL;
     sd_bus_message *reply = NULL;
@@ -143,7 +143,7 @@ static bool session_blocks_capture_on_lock(void) {
 #endif
 
 void tr_host_lock_start(tr_host_t *host) {
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
     if (!session_blocks_capture_on_lock()) return;
     char *session = NULL, *type = NULL;
     if (sd_uid_get_display(getuid(), &session) < 0) return;
@@ -292,7 +292,7 @@ done:
     return valid;
 }
 
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
 static int password_conversation(int n, const struct pam_message **messages,
                                  struct pam_response **out, void *data) {
     if (n <= 0 || n > PAM_MAX_NUM_MSG) return PAM_CONV_ERR;
@@ -389,7 +389,7 @@ void tr_host_handle_unlock(tr_host_t *host, tailhttp_conn_t *conn, const tailhtt
     } else if (limited) {
         status = 429; message = "Too many attempts. Try again in a minute."; code = "unlock-limited";
     } else {
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
         int result = verify_password(password, sizeof(password));
         bool unlocked = result == PAM_SUCCESS && unlock_session(host);
         status = unlocked ? 200 : result == PAM_SUCCESS ? 503 : 401;

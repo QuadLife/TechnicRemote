@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-#define TR_UPDATE_DEFAULT_URL "https://updates.tailremote.com/latest.json"
+#define TR_UPDATE_DEFAULT_URL "https://updates.technic-remote.com/latest.json"
 
 typedef struct {
     bool available;
@@ -66,7 +66,7 @@ bool tr_update_launch_terminal(const char *latest_version, const char *pkg_url,
 bool tr_update_launch_terminal_for_platform(const char *latest_version, const char *pkg_url,
                                             const char *sha256, const char *platform_key);
 
-/* Fetch and parse the update manifest (respecting TAILREMOTE_UPDATE_URL and optional stop_flag). */
+/* Fetch and parse the update manifest (respecting TECHNIC_REMOTE_UPDATE_URL and optional stop_flag). */
 bool tr_update_fetch(const char *current_version, const atomic_bool *stop_flag,
                      tr_update_info_t *out);
 /* Worker-thread manifest refresh with cached release retention on fetch failure. */

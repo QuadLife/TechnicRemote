@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-APP = ROOT / 'macos/.build/TailRemote.app'
+APP = ROOT / 'macos/.build/Technic Remote.app'
 
 
 def run(*args):
@@ -30,7 +30,7 @@ def app_files(app):
 @unittest.skipUnless(sys.platform == 'darwin' and APP.exists(), 'Requires a macOS Release app')
 class PackageCompressionTest(unittest.TestCase):
     def test_dmg_disk_and_signed_app_round_trip(self):
-        with tempfile.TemporaryDirectory(prefix='tailremote-package-test-') as directory:
+        with tempfile.TemporaryDirectory(prefix='technic-remote-package-test-') as directory:
             temporary = Path(directory)
             stage = temporary / 'stage'
             stage.mkdir()
@@ -38,12 +38,12 @@ class PackageCompressionTest(unittest.TestCase):
             (stage / 'Applications').symlink_to('/Applications')
             original = temporary / 'original.dmg'
             packed = temporary / 'packed.dmg'
-            run('hdiutil', 'create', '-volname', 'TailRemote', '-srcfolder', str(stage),
+            run('hdiutil', 'create', '-volname', 'Technic Remote', '-srcfolder', str(stage),
                 '-fs', 'HFS+', '-fsargs', '-c c=64,a=16,e=16', '-layout', 'NONE',
                 '-format', 'ULMO', str(original))
             shutil.copyfile(original, packed)
             run(sys.executable, str(ROOT / 'macos/repack-dmg.py'), str(packed),
-                str(APP / 'Contents/MacOS/TailRemote'))
+                str(APP / 'Contents/MacOS/Technic Remote'))
             def udif(image):
                 data = image.read_bytes()
                 offset, length = struct.unpack_from('>QQ', data[-512:], 216)
@@ -73,7 +73,7 @@ class PackageCompressionTest(unittest.TestCase):
             print(f'DMG bytes: original={original.stat().st_size}, signed repack={packed.stat().st_size}')
 
     def test_zip_ditto_and_tar_round_trip(self):
-        with tempfile.TemporaryDirectory(prefix='tailremote-package-test-') as directory:
+        with tempfile.TemporaryDirectory(prefix='technic-remote-package-test-') as directory:
             temporary = Path(directory)
             archive = temporary / 'app.zip'
             run('ditto', '-c', '-k', '--norsrc', '--noextattr', '--keepParent', str(APP), str(archive))

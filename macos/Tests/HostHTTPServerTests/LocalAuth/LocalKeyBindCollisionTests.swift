@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import TailRemote
+@testable import Technic Remote
 
 final class LocalKeyBindCollisionTests: XCTestCase {
     func testFailedBindPreservesRunningServerKey() async throws {
@@ -39,7 +39,7 @@ final class LocalKeyBindCollisionTests: XCTestCase {
             await second.stop()
             XCTAssertEqual(try Data(contentsOf: keyURL), original)
             let client = try TCPClient(port: port)
-            try client.write("GET /api/status HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\nX-TailRemote-Local: \(first.localKey)\r\nConnection: close\r\n\r\n")
+            try client.write("GET /api/status HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\nX-Technic Remote-Local: \(first.localKey)\r\nConnection: close\r\n\r\n")
             XCTAssertEqual(try client.response().status, 200)
             await first.stop()
             try await firstTask.value

@@ -309,7 +309,7 @@ int main(void) {
     snprintf(cfg.scheme, sizeof(cfg.scheme), "http");
 
     char lan_fqdn[128];
-    snprintf(lan_fqdn, sizeof(lan_fqdn), "%s._tailremote._tcp.local", cfg.display_name);
+    snprintf(lan_fqdn, sizeof(lan_fqdn), "%s._technic-remote._tcp.local", cfg.display_name);
 
     uint8_t pkt[1500];
     size_t ann_len = tr_mdns_build_announce(&cfg, 120, pkt, sizeof(pkt));
@@ -322,12 +322,12 @@ int main(void) {
     uint8_t resp[1500];
     bool unicast = false;
 
-    size_t qlen = build_query(q, sizeof(q), 0, "_tailremote._tcp.local", 12, 1);
+    size_t qlen = build_query(q, sizeof(q), 0, "_technic-remote._tcp.local", 12, 1);
     size_t rlen = tr_mdns_handle_query(&cfg, q, qlen, 5353, resp, sizeof(resp), &unicast);
     CHECK(rlen > 0 && !unicast);
     verify_records(resp, rlen, 120, cfg.display_name);
 
-    qlen = build_query(q, sizeof(q), 0x1234, "_tailremote._tcp.local", 12, 1);
+    qlen = build_query(q, sizeof(q), 0x1234, "_technic-remote._tcp.local", 12, 1);
     rlen = tr_mdns_handle_query(&cfg, q, qlen, 54321, resp, sizeof(resp), &unicast);
     CHECK(rlen > 0 && unicast);
     CHECK(rd_u16(resp) == 0x1234);
@@ -361,7 +361,7 @@ int main(void) {
         CHECK(getsockname(lo, (struct sockaddr *)&lo_addr, &lo_len) == 0);
 
         uint8_t comp_resp[1500], exp_resp[1500];
-        qlen = build_query(q, sizeof(q), 0xBEEF, "_tailremote._tcp.local", 12, 1);
+        qlen = build_query(q, sizeof(q), 0xBEEF, "_technic-remote._tcp.local", 12, 1);
         size_t comp_len = tr_mdns_handle_query(&compete_cfg, q, qlen, 54321,
                                                comp_resp, sizeof(comp_resp), &unicast);
         size_t exp_len = tr_mdns_handle_query(&cfg, q, qlen, 54321,
@@ -401,7 +401,7 @@ int main(void) {
     dst.sin_port = htons(5353);
     inet_pton(AF_INET, "224.0.0.251", &dst.sin_addr);
 
-    qlen = build_query(q, sizeof(q), 0xBEEF, "_tailremote._tcp.local", 12, 1);
+    qlen = build_query(q, sizeof(q), 0xBEEF, "_technic-remote._tcp.local", 12, 1);
     ssize_t sent = sendto(sock, q, qlen, 0, (const struct sockaddr *)&dst, sizeof(dst));
     CHECK(sent == (ssize_t)qlen);
 
@@ -422,12 +422,12 @@ int main(void) {
     snprintf(ts_cfg.url, sizeof(ts_cfg.url), "https://omarchy.tail1234.ts.net:7443");
 
     char ts_fqdn[128];
-    snprintf(ts_fqdn, sizeof(ts_fqdn), "%s._tailremote._tcp.local", ts_cfg.display_name);
+    snprintf(ts_fqdn, sizeof(ts_fqdn), "%s._technic-remote._tcp.local", ts_cfg.display_name);
 
     ann_len = tr_mdns_build_announce(&ts_cfg, 120, pkt, sizeof(pkt));
     verify_tailscale_records(pkt, ann_len, 120, ts_cfg.display_name);
 
-    qlen = build_query(q, sizeof(q), 0x5678, "_tailremote._tcp.local", 12, 1);
+    qlen = build_query(q, sizeof(q), 0x5678, "_technic-remote._tcp.local", 12, 1);
     rlen = tr_mdns_handle_query(&ts_cfg, q, qlen, 54321, resp, sizeof(resp), &unicast);
     CHECK(rlen > 0 && unicast);
     CHECK(rd_u16(resp) == 0x5678);
@@ -440,7 +440,7 @@ int main(void) {
 
     int ts_sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
     CHECK(ts_sock >= 0);
-    qlen = build_query(q, sizeof(q), 0xCAFE, "_tailremote._tcp.local", 12, 1);
+    qlen = build_query(q, sizeof(q), 0xCAFE, "_technic-remote._tcp.local", 12, 1);
     sent = sendto(ts_sock, q, qlen, 0, (const struct sockaddr *)&dst, sizeof(dst));
     CHECK(sent == (ssize_t)qlen);
     got = recv_instance_response(ts_sock, 0xCAFE, ts_fqdn, resp, sizeof(resp), 2000);

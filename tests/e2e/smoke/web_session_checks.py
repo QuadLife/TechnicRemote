@@ -183,8 +183,8 @@ def run_data_saver_offer_check(
     try:
         cdp.call("Page.addScriptToEvaluateOnNewDocument", {
             "source": """
-              localStorage.setItem('tailremote.lastDisplay', 'ds-h264');
-              localStorage.setItem('tailremote.display.ds-h264', JSON.stringify({ dataSaver: true }));
+              localStorage.setItem('technic-remote.lastDisplay', 'ds-h264');
+              localStorage.setItem('technic-remote.display.ds-h264', JSON.stringify({ dataSaver: true }));
               RTCPeerConnection.prototype.setRemoteDescription = async () => {};
             """,
         }, session_id=session)

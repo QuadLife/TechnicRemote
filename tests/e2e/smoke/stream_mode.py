@@ -55,8 +55,8 @@ def run_stream_mode_upgrade_smoke(cdp: CDPClient, url: str, timeout: float = 20.
                 || displays.find((x) => x.primary || x.isPrimary)
                 || displays[0];
               if (!d) return null;
-              localStorage.setItem('tailremote.lastDisplay', d.id);
-              localStorage.setItem('tailremote.display.' + d.id, JSON.stringify({ dataSaver: true }));
+              localStorage.setItem('technic-remote.lastDisplay', d.id);
+              localStorage.setItem('technic-remote.display.' + d.id, JSON.stringify({ dataSaver: true }));
               return { id: d.id, pixelWidth: Number(d.pixelWidth || d.width || 0), pixelHeight: Number(d.pixelHeight || d.height || 0) };
             })()""",
             sid,
@@ -143,8 +143,8 @@ def run_stream_mode_upgrade_smoke(cdp: CDPClient, url: str, timeout: float = 20.
         try:
             cdp.evaluate(
                 """(() => {
-                  const id = localStorage.getItem('tailremote.lastDisplay');
-                  if (id) localStorage.setItem('tailremote.display.' + id, JSON.stringify({ dataSaver: false }));
+                  const id = localStorage.getItem('technic-remote.lastDisplay');
+                  if (id) localStorage.setItem('technic-remote.display.' + id, JSON.stringify({ dataSaver: false }));
                 })()""",
                 sid,
             )

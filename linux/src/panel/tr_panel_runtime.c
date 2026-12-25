@@ -141,7 +141,7 @@ int tr_panel_render_preview(const tr_panel_config_t *cfg) {
     tr_panel_state_t st;
     tr_panel_populate_preview_state(&st);
     tr_panel_apply_preview_update_sheet(&st, cfg->preview_update_sheet);
-    const char *shadow_env = getenv("TAILREMOTE_PREVIEW_SHADOW");
+    const char *shadow_env = getenv("TECHNIC_REMOTE_PREVIEW_SHADOW");
     if (shadow_env && shadow_env[0] && shadow_env[0] != '0') {
         st.shadow_pad = TR_SHADOW_PAD;
     }
@@ -180,7 +180,7 @@ int tr_panel_render_preview(const tr_panel_config_t *cfg) {
     }
     printf("Rendered %dx%d (%dx HiDPI) preview -> %s (theme: %s)\n",
            w * scale, h * scale, scale, cfg->render_preview_path,
-           pal.omarchy_detected ? pal.theme_name : "TailRemote Dark");
+           pal.omarchy_detected ? pal.theme_name : "Technic Remote Dark");
     return 0;
 }
 
@@ -208,7 +208,7 @@ static void fuzz_click_body_rect(tr_wl_panel_t *p, tr_rect_t r) {
 static void fuzz_check_body_scroll(tr_wl_panel_t *p) {
 #define SCROLL_CHECK(expr) do { if (!(expr)) { \
     fprintf(stderr, "body scroll check failed: %s\n", #expr); abort(); } } while (0)
-    const char *dir = getenv("TAILREMOTE_PANEL_SCROLL_CAPTURE");
+    const char *dir = getenv("TECHNIC_REMOTE_PANEL_SCROLL_CAPTURE");
     if (!dir || !dir[0]) return;
     tr_panel_state_t *saved = malloc(sizeof(*saved));
     SCROLL_CHECK(saved);
@@ -282,7 +282,7 @@ static void fuzz_check_body_scroll(tr_wl_panel_t *p) {
         tr_panel_inject_pointer_motion(p, track.x + 1.0, track.y + track.h);
         SCROLL_CHECK(p->scroll_y == max_sc);
         tr_panel_inject_pointer_button(p, false);
-        SCROLL_CHECK(setenv("TAILREMOTE_PANEL_INPUT_PHASE", "clipped", 1) == 0);
+        SCROLL_CHECK(setenv("TECHNIC_REMOTE_PANEL_INPUT_PHASE", "clipped", 1) == 0);
         tr_rect_t button = mode == 0 ? l->copy_btn : l->direct_toggle;
         bool direct_before = p->state.direct_enabled;
         int64_t toast_before = p->state.toast_until_ms;
@@ -298,7 +298,7 @@ static void fuzz_check_body_scroll(tr_wl_panel_t *p) {
         fuzz_click_rect(p, (tr_rect_t){ btn.x, l->footer.y + 1.5, 2.0, 1.0 });
         SCROLL_CHECK(p->state.direct_enabled == direct_before);
         SCROLL_CHECK(p->state.toast_until_ms == toast_before);
-        SCROLL_CHECK(unsetenv("TAILREMOTE_PANEL_INPUT_PHASE") == 0);
+        SCROLL_CHECK(unsetenv("TECHNIC_REMOTE_PANEL_INPUT_PHASE") == 0);
         if (mode == 2) {
             for (int shift = 0; shift < 2; ++shift) {
                 p->focused = (tr_hit_t){ TR_HIT_NONE, -1 };

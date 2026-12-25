@@ -1,5 +1,6 @@
 #include "tailrtc_internal.h"
 
+#include <stdio.h>
 #include <string.h>
 
 #define STUN_MAGIC_COOKIE 0x2112A442u
@@ -603,3 +604,109 @@ int tailrtc_stun_build_binding_request(const char *remote_ufrag,
 
     return (int)total;
 }
+
+/* ---- Public STUN discovery (Technic Direct) ---- */
+
+#if !defined(_WIN32)
+#include <netdb.h>
+#include <sys/time.h>
+#else
+#include <time.h>
+#endif
+
+int tailrtc_stun_gather_reflexive(tailrtc_sock_t sock,
+                                  const char *stun_host,
+                                  uint16_t stun_port,
+                                  char *out_ip,
+                                  size_t ip_cap,
+                                  uint16_t *out_port,
+                                  int timeout_ms)
+{
+    if (!tailrtc_sock_is_valid(sock) || !stun_host || !out_ip || ip_cap == 0 || !out_port) {
+        return -1;
+    }
+
+    struct addrinfo hints;
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_INET;
+    hints.ai_socktype = SOCK_DGRAM;
+    struct addrinfo *res = NULL;
+    char port_str[8];
+    snprintf(port_str, sizeof(port_str), "%u", (unsigned)stun_port);
+    if (getaddrinfo(stun_host, port_str, &hints, &res) != 0 || !res) {
+        return -1;
+    }
+
+    uint8_t req[20];
+    uint8_t tx_id[12];
+    if (tailrtc_random_bytes(tx_id, sizeof(tx_id)) != 0) {
+        freeaddrinfo(res);
+        return -1;
+    }
+    memset(req, 0, sizeof(req));
+    tailrtc_wr_be16(req + 0, STUN_METHOD_BINDING_REQUEST);
+    tailrtc_wr_be16(req + 2, 0); /* no attributes */
+    tailrtc_wr_be32(req + 4, STUN_MAGIC_COOKIE);
+    memcpy(req + 8, tx_id, 12);
+
+    if (tailrtc_sendto(sock, req, sizeof(req), 0, res->ai_addr, res->ai_addrlen) < 0) {
+        freeaddrinfo(res);
+        return -1;
+    }
+    freeaddrinfo(res);
+
+    int rc = -1;
+    uint8_t resp[512];
+    for (;;) {
+        struct timeval tv;
+        tv.tv_sec = timeout_ms / 1000;
+        tv.tv_usec = (long)(timeout_ms % 1000) * 1000L;
+
+        fd_set rfds;
+        FD_ZERO(&rfds);
+        FD_SET(sock, &rfds);
+        if (select((int)sock + 1, &rfds, NULL, NULL, &tv) <= 0) {
+            break; /* timeout or select error */
+        }
+
+        struct sockaddr_storage from;
+        socklen_t from_len = sizeof(from);
+        ssize_t n = tailrtc_recvfrom(sock, resp, sizeof(resp), 0,
+                                     (struct sockaddr *)&from, &from_len);
+        if (n < 20) {
+            continue;
+        }
+        if (tailrtc_rd_be16(resp + 0) != STUN_METHOD_BINDING_RESPONSE) {
+            continue; /* error response or unrelated packet: keep waiting */
+        }
+        if (memcmp(resp + 8, tx_id, 12) != 0) {
+            continue;
+        }
+
+        uint16_t msg_len = tailrtc_rd_be16(resp + 2);
+        if ((size_t)msg_len + 20u > (size_t)n) {
+            break;
+        }
+        size_t pos = 20;
+        while (pos + 4u <= (size_t)msg_len + 20u) {
+            uint16_t attr = tailrtc_rd_be16(resp + pos);
+            uint16_t alen = tailrtc_rd_be16(resp + pos + 2);
+            if (attr == STUN_ATTR_XOR_MAPPED_ADDRESS && alen >= 8 && pos + 4u + (size_t)alen <= (size_t)n) {
+                uint16_t xport = (uint16_t)(tailrtc_rd_be16(resp + pos + 6) ^ (STUN_MAGIC_COOKIE >> 16));
+                uint32_t xip = tailrtc_rd_be32(resp + pos + 8) ^ STUN_MAGIC_COOKIE;
+                if (resp[pos + 5] == 0x01) { /* IPv4 */
+                    snprintf(out_ip, ip_cap, "%u.%u.%u.%u",
+                             (unsigned)((xip >> 24) & 0xFFu), (unsigned)((xip >> 16) & 0xFFu),
+                             (unsigned)((xip >> 8) & 0xFFu), (unsigned)(xip & 0xFFu));
+                    *out_port = xport;
+                    rc = 0;
+                }
+                break;
+            }
+            pos += 4u + (size_t)((alen + 3u) & ~3u);
+        }
+        break;
+    }
+    return rc;
+}
+

@@ -6,6 +6,9 @@
 #include <objbase.h>
 #include <algorithm>
 #include <cctype>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <string_view>
 
 namespace tv {
@@ -73,6 +76,20 @@ Session::Session(Rtc& rtc, Display display, int fps, int maxBitrate, bool showCu
     cfg.max_bitrate_bps = static_cast<uint32_t>(std::max(300000, maxBitrate_));
     cfg.mtu = 1200u;
     cfg.tailscale_only = 1;
+    /* Technic Direct: public STUN server used to gather an srflx candidate so
+     * media also works across the Internet (no VPN). The C engine only uses it
+     * when tailscale_only is disabled (set below once the mode is known).
+     * Override with TECHNIC_REMOTE_STUN=host:port, or disable with "off". */
+    static char stunServer[128];
+    if (const char* env = std::getenv("TECHNIC_REMOTE_STUN")) {
+        if (std::strcmp(env, "off") != 0 && std::strcmp(env, "-") != 0 && env[0] != '\0') {
+            std::snprintf(stunServer, sizeof(stunServer), "%s", env);
+            cfg.stun_server = stunServer;
+        }
+    } else {
+        std::snprintf(stunServer, sizeof(stunServer), "%s", "stun.l.google.com:19302");
+        cfg.stun_server = stunServer;
+    }
 
     transport_ = tailrtc_create(&cfg);
     if (!transport_) {

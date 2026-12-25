@@ -1,6 +1,7 @@
 #include "tailrtc_internal.h"
 
 #include <limits.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -217,6 +218,10 @@ tailrtc_t *tailrtc_create(const tailrtc_config_t *config)
 
     if (config) {
         rtc->config = *config;
+        if (rtc->config.stun_server) {
+            /* private copy: the caller may free its own storage */
+            rtc->config.stun_server = strdup(rtc->config.stun_server);
+        }
     }
     if (rtc->config.mtu == 0) {
         rtc->config.mtu = 1200u;
@@ -405,6 +410,7 @@ void tailrtc_destroy(tailrtc_t *rtc)
 #endif
     }
 
+    free((void *)rtc->config.stun_server);
     tailrtc_free_resources(rtc);
 }
 
@@ -458,7 +464,7 @@ void tailrtc_set_bitrate_limits(tailrtc_t *rtc, uint32_t min_bps, uint32_t max_b
     tailrtc_wake_io_thread(rtc);
 }
 
-static int generate_session_answer(const tailrtc_t *rtc,
+static int generate_session_answer(tailrtc_t *rtc,
                                    const tailrtc_sdp_offer_t *offer,
                                    int accept_audio,
                                    int accept_application,
@@ -499,6 +505,38 @@ static int generate_session_answer(const tailrtc_t *rtc,
     ap.local_port = rtc->local_port;
     ap.host_ips = host_ips;
     ap.host_ip_count = host_ip_count;
+
+    /* Technic Direct: discover our public (srflx) address once via the configured
+     * STUN server so the answer advertises a candidate reachable across the
+     * Internet. Skipped in Tailscale-only mode. */
+    if (rtc->config.stun_server && rtc->config.stun_server[0] &&
+        atomic_load_explicit(&rtc->tailscale_only, memory_order_acquire) == 0 &&
+        !rtc->srflx_done) {
+        rtc->srflx_done = 1;
+        /* accept "host" or "host:port" */
+        char shost[128] = {0};
+        uint16_t sport_cfg = 3478;
+        snprintf(shost, sizeof(shost), "%s", rtc->config.stun_server);
+        char *colon = strrchr(shost, ':');
+        if (colon && colon[1] != '\0') {
+            long p = strtol(colon + 1, NULL, 10);
+            if (p > 0 && p <= 65535) {
+                sport_cfg = (uint16_t)p;
+            }
+            *colon = '\0';
+        }
+        char sip[64] = {0};
+        uint16_t sport = 0;
+        if (tailrtc_stun_gather_reflexive(rtc->sock, shost, sport_cfg,
+                                          sip, sizeof(sip), &sport, 1500) == 0) {
+            snprintf(rtc->srflx_ip, sizeof(rtc->srflx_ip), "%s", sip);
+            rtc->srflx_port = sport;
+        }
+    }
+    if (rtc->srflx_ip[0] != '\0' && rtc->srflx_port != 0) {
+        ap.srflx_ip = rtc->srflx_ip;
+        ap.srflx_port = rtc->srflx_port;
+    }
     return tailrtc_sdp_generate_answer(&ap, answer_buf, answer_cap);
 }
 

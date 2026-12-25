@@ -607,7 +607,7 @@ size_t tr_xkb_unicode_keymap(uint32_t cp, char *out, size_t cap) {
     int n = snprintf(out, cap,
         "xkb_keymap { xkb_keycodes { minimum=8; maximum=255; <TEXT>=255; }; "
         "xkb_types { type \"ONE_LEVEL\" { modifiers=None; map[None]=Level1; }; }; "
-        "xkb_compatibility {}; xkb_symbols \"tailremote_unicode\" { key <TEXT> { type=\"ONE_LEVEL\", "
+        "xkb_compatibility {}; xkb_symbols \"technic-remote_unicode\" { key <TEXT> { type=\"ONE_LEVEL\", "
         "[ 0x%08X ] }; }; };", cp < 0x100u ? cp : (0x01000000u | cp));
     return n > 0 && (size_t)n < cap ? (size_t)n + 1u : 0;
 }

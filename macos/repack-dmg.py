@@ -87,7 +87,7 @@ def repack(path, executable):
     binary = executable.read_bytes()
     binary_offset = disk.find(binary)
     if binary_offset < 0 or disk.find(binary, binary_offset + 1) >= 0:
-        raise ValueError('Expected one contiguous TailRemote executable in HFS+')
+        raise ValueError('Expected one contiguous Technic Remote executable in HFS+')
     boundary = (binary_offset + instruction_end(binary) + 511) // 512
     entries = [list(ENTRY.unpack_from(old_table, offset))
                for offset in range(204, len(old_table), ENTRY.size)]

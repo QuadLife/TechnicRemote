@@ -1,9 +1,9 @@
-pkgname=tailremote
+pkgname=technic-remote
 pkgver=2.4.0
 pkgrel=1
 pkgdesc="Pure-C11 remote desktop host for Hyprland, Omarchy & Wayland over Tailscale"
 arch=('x86_64' 'aarch64')
-url="https://github.com/LewisOrton/tailremote"
+url="https://github.com/LewisOrton/technic-remote"
 license=('AGPL-3.0-only')
 depends=('wayland' 'libpipewire' 'libei' 'wl-clipboard' 'curl' 'openssl')
 makedepends=('cmake' 'ninja' 'gcc' 'pkgconf' 'wayland-protocols' 'libdrm' 'python' 'nodejs')
@@ -15,11 +15,11 @@ optdepends=(
     'tailscale: Tailnet HTTPS access'
     'x264: software H.264 encoder fallback'
 )
-install=tailremote.install
+install=technic-remote.install
 options=('!debug')
 
 build() {
-    local root="${TAILREMOTE_SRC_DIR:-${startdir}/../../..}"
+    local root="${TECHNIC_REMOTE_SRC_DIR:-${startdir}/../../..}"
     CFLAGS="${CFLAGS//-fexceptions/}"
     CFLAGS="${CFLAGS//-fno-omit-frame-pointer/}"
     CXXFLAGS="${CXXFLAGS//-fexceptions/}"
@@ -27,7 +27,7 @@ build() {
     export CFLAGS CXXFLAGS
     cmake -S "${root}/linux" -B "${srcdir}/build" -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
-        -DTAILREMOTE_VERSION="${pkgver}"
+        -DTECHNIC_REMOTE_VERSION="${pkgver}"
     cmake --build "${srcdir}/build"
 }
 
@@ -36,22 +36,22 @@ check() {
 }
 
 package() {
-    local root="${TAILREMOTE_SRC_DIR:-${startdir}/../../..}"
-    install -Dm755 "${srcdir}/build/tailremote" "${pkgdir}/usr/bin/tailremote"
+    local root="${TECHNIC_REMOTE_SRC_DIR:-${startdir}/../../..}"
+    install -Dm755 "${srcdir}/build/technic-remote" "${pkgdir}/usr/bin/technic-remote"
     strip --strip-all -R .comment -R .note.gnu.gold-version -R .note.ABI-tag \
-        "${pkgdir}/usr/bin/tailremote"
-    install -Dm644 "${root}/linux/packaging/tailremote-host.service" \
-        "${pkgdir}/usr/lib/systemd/user/tailremote-host.service"
-    install -Dm755 "${root}/linux/packaging/waybar-tailremote.sh" \
-        "${pkgdir}/usr/share/tailremote/waybar-tailremote.sh"
-    install -Dm644 "${root}/linux/packaging/tailremote.desktop" \
-        "${pkgdir}/usr/share/applications/tailremote.desktop"
-    install -dm755 "${pkgdir}/usr/share/tailremote/web"
-    cp -a "${root}/web/." "${pkgdir}/usr/share/tailremote/web/"
-    python3 "${root}/scripts/minify-web.py" "${pkgdir}/usr/share/tailremote/web"
+        "${pkgdir}/usr/bin/technic-remote"
+    install -Dm644 "${root}/linux/packaging/technic-remote-host.service" \
+        "${pkgdir}/usr/lib/systemd/user/technic-remote-host.service"
+    install -Dm755 "${root}/linux/packaging/waybar-technic-remote.sh" \
+        "${pkgdir}/usr/share/technic-remote/waybar-technic-remote.sh"
+    install -Dm644 "${root}/linux/packaging/technic-remote.desktop" \
+        "${pkgdir}/usr/share/applications/technic-remote.desktop"
+    install -dm755 "${pkgdir}/usr/share/technic-remote/web"
+    cp -a "${root}/web/." "${pkgdir}/usr/share/technic-remote/web/"
+    python3 "${root}/scripts/minify-web.py" "${pkgdir}/usr/share/technic-remote/web"
     install -dm755 "${pkgdir}/usr/share/icons/hicolor/scalable/apps"
-    ln -s /usr/share/tailremote/web/icon.svg \
-        "${pkgdir}/usr/share/icons/hicolor/scalable/apps/tailremote.svg"
+    ln -s /usr/share/technic-remote/web/icon.svg \
+        "${pkgdir}/usr/share/icons/hicolor/scalable/apps/technic-remote.svg"
     install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
     ln -sf /usr/share/licenses/spdx/AGPL-3.0-only.txt \
         "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"

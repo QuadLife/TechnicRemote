@@ -210,7 +210,7 @@ int main(void) {
     assert(dir != NULL);
     char settings_path[512];
     snprintf(settings_path, sizeof(settings_path), "%s/settings.json", dir);
-    assert(setenv("TAILREMOTE_SETTINGS_PATH", settings_path, 1) == 0);
+    assert(setenv("TECHNIC_REMOTE_SETTINGS_PATH", settings_path, 1) == 0);
 
     tr_wol_cached_peer_t cached;
     memset(&cached, 0, sizeof(cached));
@@ -285,7 +285,7 @@ int main(void) {
     snprintf(req, sizeof(req),
              "GET /api/peers HTTP/1.1\r\n"
              "Host: 127.0.0.1:%u\r\n"
-             "X-TailRemote-Local: %s\r\n"
+             "X-Technic Remote-Local: %s\r\n"
              "Connection: close\r\n\r\n",
              (unsigned)main_port, host->local_key);
     snprintf(host->ts.peers[254].last_seen, sizeof(host->ts.peers[254].last_seen), "first");
@@ -315,7 +315,7 @@ int main(void) {
     assert(atomic_load(&probe_count) == 1);
     char manual[1024];
     snprintf(manual, sizeof(manual), "GET /api/peers?refresh=1 HTTP/1.1\r\n"
-        "Host: 127.0.0.1:%u\r\nX-TailRemote-Local: %s\r\nConnection: close\r\n\r\n",
+        "Host: 127.0.0.1:%u\r\nX-Technic Remote-Local: %s\r\nConnection: close\r\n\r\n",
         (unsigned)main_port, host->local_key);
     warm_start = precise_ms();
     assert(send_http(main_port, manual).status == 200);
@@ -474,7 +474,7 @@ int main(void) {
     (void)unlink(wol_path);
     (void)unlink(settings_path);
     (void)rmdir(dir);
-    unsetenv("TAILREMOTE_SETTINGS_PATH");
+    unsetenv("TECHNIC_REMOTE_SETTINGS_PATH");
 
     printf("test_peers_auth: PASS\n");
     return 0;

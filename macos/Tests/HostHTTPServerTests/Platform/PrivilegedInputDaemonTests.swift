@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 import Security
 import XCTest
-@testable import TailRemote
+@testable import Technic Remote
 
 final class PrivilegedInputDaemonTests: XCTestCase {
     func testIsAuthorizedPeerUID() {
@@ -239,9 +239,9 @@ final class PrivilegedInputDaemonTests: XCTestCase {
     func testIsBinaryReplacedDetectsAtomicReplaceUnchangedMissingAndSignatureGate() throws {
         let fm = FileManager.default
         let tempRoot = fm.temporaryDirectory.appendingPathComponent("tr-daemon-id-\(UUID().uuidString)")
-        let contentsDir = tempRoot.appendingPathComponent("TailRemote.app/Contents")
+        let contentsDir = tempRoot.appendingPathComponent("Technic Remote.app/Contents")
         let macosDir = contentsDir.appendingPathComponent("MacOS")
-        let execURL = macosDir.appendingPathComponent("TailRemote")
+        let execURL = macosDir.appendingPathComponent("Technic Remote")
         let plistURL = contentsDir.appendingPathComponent("Info.plist")
         try fm.createDirectory(at: macosDir, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: tempRoot) }
@@ -271,7 +271,7 @@ final class PrivilegedInputDaemonTests: XCTestCase {
         ))
         XCTAssertEqual(verifyCalls, 0)
 
-        let stagedURL = macosDir.appendingPathComponent("TailRemote.new")
+        let stagedURL = macosDir.appendingPathComponent("Technic Remote.new")
         try Data("v2".utf8).write(to: stagedURL)
         XCTAssertEqual(rename(stagedURL.path, execURL.path), 0)
 
@@ -424,13 +424,13 @@ final class PrivilegedInputDaemonTests: XCTestCase {
             proc.waitUntilExit()
             XCTAssertEqual(proc.terminationStatus, 0)
         }
-        try sign(origURL, "com.reddawn.tailremote.test.refresh")
-        try sign(replacementURL, "com.reddawn.tailremote.test.refresh")
-        try sign(wrongIDURL, "com.reddawn.tailremote.test.other")
+        try sign(origURL, "com.technicinformatique.technicremote.test.refresh")
+        try sign(replacementURL, "com.technicinformatique.technicremote.test.refresh")
+        try sign(wrongIDURL, "com.technicinformatique.technicremote.test.other")
 
         var preCapturedReq: SecRequirement?
         let status = SecRequirementCreateWithString(
-            #"identifier "com.reddawn.tailremote.test.refresh""# as CFString,
+            #"identifier "com.technicinformatique.technicremote.test.refresh""# as CFString,
             [],
             &preCapturedReq
         )

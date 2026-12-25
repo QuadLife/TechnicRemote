@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
 #include <systemd/sd-bus.h>
 
 #define ACCESSIBLE "org.a11y.atspi.Accessible"
@@ -127,7 +127,7 @@ static void *focus_worker(void *userdata) {
         pthread_mutex_unlock(&worker->mu);
         uint8_t frame[6] = {0x17, 0, 0, 0, 0, 0};
         tr_session_t *s = worker->session;
-#ifdef TAILREMOTE_HAS_SDBUS
+#ifdef TECHNIC_REMOTE_HAS_SDBUS
         tr_display_t displays[TR_MAX_DISPLAYS], display = {0};
         char display_id[64];
         pthread_mutex_lock(&s->host->mu);

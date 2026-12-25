@@ -1,6 +1,6 @@
 # Development, Packaging & Testing
 
-This document covers building TailRemote from source, signing/notarizing macOS releases, and running end-to-end tests.
+This document covers building Technic Remote from source, signing/notarizing macOS releases, and running end-to-end tests.
 
 ---
 
@@ -11,12 +11,12 @@ Requires Xcode Command Line Tools (Swift 5.10+) on Apple Silicon (macOS 13.0+):
 
 ```sh
 ./macos/install.sh
-open ~/Applications/TailRemote.app
+open ~/Applications/Technic Remote.app
 ```
 
-This builds `TailRemote.app`, installs it to `~/Applications/TailRemote.app`, and symlinks the CLI to `/opt/homebrew/bin/tailremote`.
+This builds `Technic Remote.app`, installs it to `~/Applications/Technic Remote.app`, and symlinks the CLI to `/opt/homebrew/bin/technic-remote`.
 
-Settings are persisted in `~/Library/Application Support/TailRemote/settings.json`.
+Settings are persisted in `~/Library/Application Support/Technic Remote/settings.json`.
 
 ### Windows
 Requires CMake 3.24+ and Visual Studio 2022 Build Tools. See [windows/README.md](../windows/README.md) for full Windows setup and build instructions:
@@ -41,7 +41,7 @@ Production macOS, Windows, and Linux builds use the in-tree C `tailrtc/` engine.
 ```sh
 # macOS: build slim WebRTC.xcframework for the reference receiver / benchmark harness
 ./scripts/webrtc/build-macos.sh
-TAILREMOTE_WEBRTC_LOCAL_PATH=/path/to/WebRTC.xcframework swift test --package-path macos
+TECHNIC_REMOTE_WEBRTC_LOCAL_PATH=/path/to/WebRTC.xcframework swift test --package-path macos
 ```
 
 ---
@@ -52,13 +52,13 @@ To build a signed `.dmg` and `.zip` for distribution (requires a `Developer ID A
 
 ```sh
 # One-time setup for Apple notarization credentials
-xcrun notarytool store-credentials tailremote \
+xcrun notarytool store-credentials technic-remote \
   --apple-id <your-apple-id> \
   --team-id <YOUR_TEAM_ID> \
   --password <app-specific-password>
 
 # Build, sign with hardened runtime, notarize, and staple
-NOTARY_PROFILE=tailremote ./macos/release.sh
+NOTARY_PROFILE=technic-remote ./macos/release.sh
 ```
 
 Output artifacts are written to `macos/dist/`.
