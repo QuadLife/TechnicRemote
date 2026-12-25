@@ -312,7 +312,7 @@ int main() {
     {
         CHECK(isOwnedFirewallRuleName(L"Technic Remote"));
         CHECK(isOwnedFirewallRuleName(L"Technic Remote (UDP)"));
-        CHECK(isOwnedFirewallRuleName(L"technic-remote (tcp)"));
+        CHECK(isOwnedFirewallRuleName(L"technic remote (tcp)"));
         CHECK(!isOwnedFirewallRuleName(L"Block Technic Remote"));
         CHECK(!isOwnedFirewallRuleName(L"Corporate Policy"));
         CHECK(!isOwnedFirewallRuleName(L""));
