@@ -54,9 +54,9 @@ https://technic-remote.com/SKILL.md を読んで、このマシンに Technic Re
 
 | プラットフォーム | 要件 | 直接ダウンロード |
 | :--- | :--- | :--- |
-| **macOS** | macOS 13.0+ (Apple Silicon) | [Technic Remote-arm64.dmg](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-arm64.dmg) (0.50 MB) · [R2 ミラー](https://dl.technic-remote.com/releases/latest/Technic Remote-arm64.dmg) |
-| **Windows** | Windows 10 / 11 (x64) | [Technic Remote-windows-x64-setup.exe](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-windows-x64-setup.exe) (0.53 MB) · [ポータブル .zip](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-windows-x64.zip) · [R2 ミラー](https://dl.technic-remote.com/releases/latest/Technic Remote-windows-x64-setup.exe) |
-| **Linux** | Wayland · Arch (x86_64) · Ubuntu / Debian (amd64 / arm64) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/LewisOrton/technic-remote/releases/latest) (~0.32 MB) · [対応マトリクス](../../linux/README.md) |
+| **macOS** | macOS 13.0+ (Apple Silicon) | [Technic Remote-arm64.dmg](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-arm64.dmg) (0.50 MB) · [R2 ミラー](https://dl.technic-remote.com/releases/latest/Technic Remote-arm64.dmg) |
+| **Windows** | Windows 10 / 11 (x64) | [Technic Remote-windows-x64-setup.exe](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-windows-x64-setup.exe) (0.53 MB) · [ポータブル .zip](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-windows-x64.zip) · [R2 ミラー](https://dl.technic-remote.com/releases/latest/Technic Remote-windows-x64-setup.exe) |
+| **Linux** | Wayland · Arch (x86_64) · Ubuntu / Debian (amd64 / arm64) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/technic-informatique/technic-remote/releases/latest) (~0.32 MB) · [対応マトリクス](../../linux/README.md) |
 
 1. **ホストを導入** - macOS では **Technic Remote.app** を `/Applications` にドラッグして**画面収録**と**アクセシビリティ**を許可します。Windows では単一ファイルインストーラを実行します（詳細は [windows/README.md](../../windows/README.md)）。Linux (Wayland) では `.pkg.tar.zst` または `.deb` パッケージをインストールして `technic-remote-host.service` を有効化します（対応マトリクス全文は [linux/README.md](../../linux/README.md) を参照）。
 2. **HTTPS 証明書を有効化** - [Tailscale 管理コンソール](https://login.tailscale.com/admin/dns) で HTTPS 証明書を有効にするか、Technic Remote を **LAN / VPN** モードへ切り替えます（ローカル LAN、Headscale、NetBird、ZeroTier、カスタム WireGuard 対応）。
@@ -161,7 +161,7 @@ Apple 公証（`macos/release.sh`）、ベンチマーク、E2E テスト手順�
 
 ## 設計思想
 
-Technic Remote は明確な設計方針のもとクリーンルーム方式で開発している**オープンソース（外部コントリビューション非対応）プロジェクト**のため、外部からの Pull Request やコードパッチ・実装案は受け付けていません（外部 PR は自動でクローズされます）。再現手順付きの明確なバグ報告、テストケース、`technic-remote status` を含む実環境での診断情報、機能や設計の方向性に関する提案を [Issue](https://github.com/LewisOrton/technic-remote/issues) でお寄せいただけると大きな助けになります。
+Technic Remote は明確な設計方針のもとクリーンルーム方式で開発している**オープンソース（外部コントリビューション非対応）プロジェクト**のため、外部からの Pull Request やコードパッチ・実装案は受け付けていません（外部 PR は自動でクローズされます）。再現手順付きの明確なバグ報告、テストケース、`technic-remote status` を含む実環境での診断情報、機能や設計の方向性に関する提案を [Issue](https://github.com/technic-informatique/technic-remote/issues) でお寄せいただけると大きな助けになります。
 
 <br />
 

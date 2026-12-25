@@ -1,6 +1,6 @@
 [Unit]
 Description=Technic Remote Host
-Documentation=https://github.com/LewisOrton/technic-remote
+Documentation=https://github.com/technic-informatique/technic-remote
 After=graphical-session.target pipewire.service wireplumber.service
 PartOf=graphical-session.target
 StartLimitIntervalSec=60

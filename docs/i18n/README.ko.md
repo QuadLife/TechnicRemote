@@ -54,9 +54,9 @@ https://technic-remote.com/SKILL.md 를 읽고 이 컴퓨터에 Technic Remote�
 
 | 플랫폼 | 요구 사항 | 직접 다운로드 |
 | :--- | :--- | :--- |
-| **macOS** | macOS 13.0+ (Apple Silicon) | [Technic Remote-arm64.dmg](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-arm64.dmg) (0.50 MB) · [R2 미러](https://dl.technic-remote.com/releases/latest/Technic Remote-arm64.dmg) |
-| **Windows** | Windows 10 / 11 (x64) | [Technic Remote-windows-x64-setup.exe](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-windows-x64-setup.exe) (0.53 MB) · [포터블 .zip](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-windows-x64.zip) · [R2 미러](https://dl.technic-remote.com/releases/latest/Technic Remote-windows-x64-setup.exe) |
-| **Linux** | Wayland · Arch (x86_64) · Ubuntu / Debian (amd64 / arm64) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/LewisOrton/technic-remote/releases/latest) (~0.32 MB) · [지원 매트릭스](../../linux/README.md) |
+| **macOS** | macOS 13.0+ (Apple Silicon) | [Technic Remote-arm64.dmg](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-arm64.dmg) (0.50 MB) · [R2 미러](https://dl.technic-remote.com/releases/latest/Technic Remote-arm64.dmg) |
+| **Windows** | Windows 10 / 11 (x64) | [Technic Remote-windows-x64-setup.exe](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-windows-x64-setup.exe) (0.53 MB) · [포터블 .zip](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-windows-x64.zip) · [R2 미러](https://dl.technic-remote.com/releases/latest/Technic Remote-windows-x64-setup.exe) |
+| **Linux** | Wayland · Arch (x86_64) · Ubuntu / Debian (amd64 / arm64) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/technic-informatique/technic-remote/releases/latest) (~0.32 MB) · [지원 매트릭스](../../linux/README.md) |
 
 1. **호스트 설치** - macOS는 **Technic Remote.app**을 `/Applications`로 옮긴 뒤 **화면 기록** 및 **손쉬운 사용** 권한을 허용하고, Windows는 단일 설치 파일을 실행합니다([windows/README.md](../../windows/README.md) 참고). Linux (Wayland)에서는 `.pkg.tar.zst` 또는 `.deb` 패키지를 설치한 뒤 `technic-remote-host.service`를 활성화합니다(전체 지원 매트릭스는 [linux/README.md](../../linux/README.md) 참고).
 2. **HTTPS 인증서 활성화** - [Tailscale 관리 콘솔](https://login.tailscale.com/admin/dns)에서 HTTPS 인증서를 켜거나, 로컬 LAN·Headscale·NetBird·ZeroTier·자체 WireGuard 환경에서는 **LAN / VPN** 모드로 전환하세요.
@@ -161,7 +161,7 @@ Apple 공증(`macos/release.sh`), 벤치마크, E2E 테스트 방법은 **[docs/
 
 ## 철학
 
-Technic Remote는 클린룸 방식으로 유지되는 **오픈소스 프로젝트**이지만 외부 코드 기여(Open Contribution)는 받지 않습니다. 외부 Pull Request나 코드 패치·구현 제안은 받지 않으며(외부 PR은 자동으로 닫힙니다), 재현 단계가 포함된 명확한 버그 리포트, 테스트 케이스, `technic-remote status`를 포함한 실제 환경 진단 정보, 기능 및 설계 방향 제안을 [Issue](https://github.com/LewisOrton/technic-remote/issues)로 남겨 주시면 큰 도움이 됩니다.
+Technic Remote는 클린룸 방식으로 유지되는 **오픈소스 프로젝트**이지만 외부 코드 기여(Open Contribution)는 받지 않습니다. 외부 Pull Request나 코드 패치·구현 제안은 받지 않으며(외부 PR은 자동으로 닫힙니다), 재현 단계가 포함된 명확한 버그 리포트, 테스트 케이스, `technic-remote status`를 포함한 실제 환경 진단 정보, 기능 및 설계 방향 제안을 [Issue](https://github.com/technic-informatique/technic-remote/issues)로 남겨 주시면 큰 도움이 됩니다.
 
 <br />
 

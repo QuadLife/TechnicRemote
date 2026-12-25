@@ -54,9 +54,9 @@
 
 | 平台 | 系統需求 | 直接下載 |
 | :--- | :--- | :--- |
-| **macOS** | macOS 13.0+ (Apple Silicon) | [Technic Remote-arm64.dmg](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-arm64.dmg) (0.50 MB) · [R2 鏡像](https://dl.technic-remote.com/releases/latest/Technic Remote-arm64.dmg) |
-| **Windows** | Windows 10 / 11 (x64) | [Technic Remote-windows-x64-setup.exe](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-windows-x64-setup.exe) (0.53 MB) · [可攜版 .zip](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-windows-x64.zip) · [R2 鏡像](https://dl.technic-remote.com/releases/latest/Technic Remote-windows-x64-setup.exe) |
-| **Linux** | Wayland · Arch (x86_64) · Ubuntu / Debian (amd64 / arm64) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/LewisOrton/technic-remote/releases/latest) (~0.32 MB) · [支援矩陣](../../linux/README.md) |
+| **macOS** | macOS 13.0+ (Apple Silicon) | [Technic Remote-arm64.dmg](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-arm64.dmg) (0.50 MB) · [R2 鏡像](https://dl.technic-remote.com/releases/latest/Technic Remote-arm64.dmg) |
+| **Windows** | Windows 10 / 11 (x64) | [Technic Remote-windows-x64-setup.exe](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-windows-x64-setup.exe) (0.53 MB) · [可攜版 .zip](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-windows-x64.zip) · [R2 鏡像](https://dl.technic-remote.com/releases/latest/Technic Remote-windows-x64-setup.exe) |
+| **Linux** | Wayland · Arch (x86_64) · Ubuntu / Debian (amd64 / arm64) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/technic-informatique/technic-remote/releases/latest) (~0.32 MB) · [支援矩陣](../../linux/README.md) |
 
 1. **安裝主機端** - macOS 將 **Technic Remote.app** 拖入 `/Applications` 並授予**螢幕錄製**與**輔助使用**權限；Windows 執行單檔安裝程式（詳見 [windows/README.md](../../windows/README.md)）；Linux (Wayland) 安裝 `.pkg.tar.zst` 或 `.deb` 套件並啟用 `technic-remote-host.service`（完整支援矩陣見 [linux/README.md](../../linux/README.md)）。
 2. **啟用 HTTPS Certificates** - 在 [Tailscale 管理主控台](https://login.tailscale.com/admin/dns) 啟用 HTTPS 憑證；或切換為**區域網路 / VPN** 模式，相容本機區網、Headscale、NetBird、ZeroTier 或自建 WireGuard。
@@ -161,7 +161,7 @@ Apple 公證（`macos/release.sh`）、基準測試與端對端測試指南請�
 
 ## 理念
 
-Technic Remote 是一個**有主見的開源（非開放貢獻）專案**，程式碼以潔淨室方式維護，因此不需要也不接受外部 Pull Request 與程式碼修補或實作建議（外部 PR 會自動關閉）。真正有幫助的參與方式是建立 [Issue](https://github.com/LewisOrton/technic-remote/issues)，提供清楚的 Bug 回報與重現步驟、測試案例、實際環境診斷資訊（如 `technic-remote status`）或功能與設計方向建議。
+Technic Remote 是一個**有主見的開源（非開放貢獻）專案**，程式碼以潔淨室方式維護，因此不需要也不接受外部 Pull Request 與程式碼修補或實作建議（外部 PR 會自動關閉）。真正有幫助的參與方式是建立 [Issue](https://github.com/technic-informatique/technic-remote/issues)，提供清楚的 Bug 回報與重現步驟、測試案例、實際環境診斷資訊（如 `technic-remote status`）或功能與設計方向建議。
 
 <br />
 

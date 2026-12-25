@@ -54,9 +54,9 @@ Ou, si vous préférez la méthode traditionnelle :
 
 | Plateforme | Prérequis | Téléchargement direct |
 | :--- | :--- | :--- |
-| **macOS** | macOS 13.0+ (Apple Silicon) | [Technic Remote-arm64.dmg](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-arm64.dmg) (0,50 Mo) · [Miroir R2](https://dl.technic-remote.com/releases/latest/Technic Remote-arm64.dmg) |
-| **Windows** | Windows 10 / 11 (x64) | [Technic Remote-windows-x64-setup.exe](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-windows-x64-setup.exe) (0,53 Mo) · [Portable .zip](https://github.com/LewisOrton/technic-remote/releases/latest/download/Technic Remote-windows-x64.zip) · [Miroir R2](https://dl.technic-remote.com/releases/latest/Technic Remote-windows-x64-setup.exe) |
-| **Linux** | Wayland · Arch (x86_64) · Ubuntu / Debian (amd64 / arm64) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/LewisOrton/technic-remote/releases/latest) (~0,32 Mo) · [Matrice de support](../../linux/README.md) |
+| **macOS** | macOS 13.0+ (Apple Silicon) | [Technic Remote-arm64.dmg](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-arm64.dmg) (0,50 Mo) · [Miroir R2](https://dl.technic-remote.com/releases/latest/Technic Remote-arm64.dmg) |
+| **Windows** | Windows 10 / 11 (x64) | [Technic Remote-windows-x64-setup.exe](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-windows-x64-setup.exe) (0,53 Mo) · [Portable .zip](https://github.com/technic-informatique/technic-remote/releases/latest/download/Technic Remote-windows-x64.zip) · [Miroir R2](https://dl.technic-remote.com/releases/latest/Technic Remote-windows-x64-setup.exe) |
+| **Linux** | Wayland · Arch (x86_64) · Ubuntu / Debian (amd64 / arm64) | [Arch `.pkg.tar.zst` & Ubuntu/Debian `.deb`](https://github.com/technic-informatique/technic-remote/releases/latest) (~0,32 Mo) · [Matrice de support](../../linux/README.md) |
 
 1. **Installez l'hôte** sur la machine à contrôler - sur macOS, glissez **Technic Remote.app** dans `/Applications` et accordez **Enregistrement de l'écran** et **Accessibilité** ; sur Windows, lancez le programme d'installation autonome (voir [windows/README.md](../../windows/README.md)) ; sur Linux (Wayland), installez le paquet `.pkg.tar.zst` ou `.deb` et activez `technic-remote-host.service` (voir [linux/README.md](../../linux/README.md) pour la matrice de support complète).
 2. **Activez les certificats HTTPS** (*HTTPS Certificates*) dans votre [console Tailscale](https://login.tailscale.com/admin/dns) - ou basculez Technic Remote en mode **LAN / VPN** pour les réseaux locaux, Headscale, NetBird, ZeroTier ou une configuration WireGuard personnalisée.
@@ -161,7 +161,7 @@ Consultez **[docs/DEVELOPMENT.md](../DEVELOPMENT.md)** pour la notarisation Appl
 
 ## Philosophie
 
-Technic Remote est un projet **open source aux choix affirmés** (non ouvert aux contributions externes) maintenu en interne (clean-room) : les Pull Requests externes ainsi que les correctifs ou propositions d'implémentation de code ne sont ni nécessaires ni acceptés (les PR externes sont fermées automatiquement). Ce qui aide vraiment, c'est d'ouvrir une [Issue](https://github.com/LewisOrton/technic-remote/issues) avec des rapports de bugs clairs et leurs étapes de reproduction, des cas de test, des diagnostics réels (y compris `technic-remote status`) ou des orientations fonctionnelles et de conception.
+Technic Remote est un projet **open source aux choix affirmés** (non ouvert aux contributions externes) maintenu en interne (clean-room) : les Pull Requests externes ainsi que les correctifs ou propositions d'implémentation de code ne sont ni nécessaires ni acceptés (les PR externes sont fermées automatiquement). Ce qui aide vraiment, c'est d'ouvrir une [Issue](https://github.com/technic-informatique/technic-remote/issues) avec des rapports de bugs clairs et leurs étapes de reproduction, des cas de test, des diagnostics réels (y compris `technic-remote status`) ou des orientations fonctionnelles et de conception.
 
 <br />
 

@@ -397,7 +397,7 @@ int tr_cli_cmd_update(int argc, char **argv) {
                  "Automatic updates are not available on this distribution. Download v%s from %s",
                  info.latest,
                  info.release_url[0] ? info.release_url
-                                     : "https://github.com/LewisOrton/technic-remote/releases");
+                                     : "https://github.com/technic-informatique/technic-remote/releases");
         return tr_cli_fail(msg);
     }
 

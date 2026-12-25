@@ -51,7 +51,7 @@
   <img src="docs/assets/bench-apps-dark.svg" width="900" alt="Technic Remote 9-App Benchmark (240 ms RTT)" />
 </picture>
 
-<sub>**[▶ 4K60 Video](https://www.youtube.com/watch?v=Bq3B-bukrRM)** · **[Full Report](https://technic-remote.com/blog/fastest-remote-desktop-benchmark)** · **[Mac Benchmark](https://technic-remote.com/blog/best-remote-desktop-for-mac-benchmark)** · **[Benchmark Repo](https://github.com/LewisOrton/remote-desktop-benchmark)**</sub>
+<sub>**[▶ 4K60 Video](https://www.youtube.com/watch?v=Bq3B-bukrRM)** · **[Full Report](https://technic-remote.com/blog/fastest-remote-desktop-benchmark)** · **[Mac Benchmark](https://technic-remote.com/blog/best-remote-desktop-for-mac-benchmark)** · **[Benchmark Repo](https://github.com/technic-informatique/technic-remote)**</sub>
 </div>
 
 <br />
@@ -264,7 +264,7 @@ See **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)** for Apple notarization (`maco
 
 ## Philosophy
 
-Technic Remote is an **opinionated, open-source** (not open-contribution) project maintained clean-room, so external pull requests and suggested code patches or implementations are not needed or accepted (PRs are closed automatically). What genuinely helps is opening an [Issue](https://github.com/LewisOrton/technic-remote/issues) with clear bug reports and reproduction steps, test cases, real-world diagnostics (including `technic-remote status`), or feature and design directions.
+Technic Remote is an **opinionated, open-source** (not open-contribution) project maintained clean-room, so external pull requests and suggested code patches or implementations are not needed or accepted (PRs are closed automatically). What genuinely helps is opening an [Issue](https://github.com/technic-informatique/technic-remote/issues) with clear bug reports and reproduction steps, test cases, real-world diagnostics (including `technic-remote status`), or feature and design directions.
 
 <br />
 

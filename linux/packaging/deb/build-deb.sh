@@ -124,7 +124,7 @@ install -dm755 "${STAGE_DIR}/usr/share/doc/technic-remote"
 cat > "${STAGE_DIR}/usr/share/doc/technic-remote/copyright" <<'EOF'
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: technic-remote
-Source: https://github.com/LewisOrton/technic-remote
+Source: https://github.com/technic-informatique/technic-remote
 
 Files: *
 Copyright: 2025-2026 Lewis Orton

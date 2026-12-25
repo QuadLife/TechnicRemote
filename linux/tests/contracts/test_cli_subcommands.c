@@ -748,12 +748,12 @@ static void test_update_check(const char *bin, const char *path_nosd) {
 
     g_clean.stub.body =
         "{\"version\":\"9.9.9\","
-        "\"releaseUrl\":\"https://github.com/LewisOrton/technic-remote/releases/tag/v9.9.9\"}";
+        "\"releaseUrl\":\"https://github.com/technic-informatique/technic-remote/releases/tag/v9.9.9\"}";
     run_cli(bin, a_check, env_live, &r);
     CHECK(r.exit_code == 0);
     CHECK(strstr(r.out, "Current:") != NULL);
     CHECK(strstr(r.out, "Latest:   9.9.9") != NULL);
-    CHECK(strstr(r.out, "Release:  https://github.com/LewisOrton/technic-remote/releases/tag/v9.9.9") != NULL);
+    CHECK(strstr(r.out, "Release:  https://github.com/technic-informatique/technic-remote/releases/tag/v9.9.9") != NULL);
 }
 
 int main(int argc, char **argv) {

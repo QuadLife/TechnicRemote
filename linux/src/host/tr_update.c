@@ -215,7 +215,7 @@ static bool normalize_sha256_hex(const char *raw, char out[65]) {
 
 static bool is_trusted_pkg_url(const char *url) {
     if (!tr_update_is_safe_url(url)) return false;
-    return strncmp(url, "https://github.com/LewisOrton/technic-remote/releases/download/", 59) == 0 ||
+    return strncmp(url, "https://github.com/technic-informatique/technic-remote/releases/download/", 59) == 0 ||
            strncmp(url, "https://dl.technic-remote.com/releases/", 35) == 0;
 }
 
@@ -384,7 +384,7 @@ bool tr_update_parse_manifest_for_platform(const char *json, size_t json_len,
         snprintf(out->release_url, sizeof(out->release_url), "%s", rel_url);
     } else {
         snprintf(out->release_url, sizeof(out->release_url),
-                 "https://github.com/LewisOrton/technic-remote/releases/tag/v%s", norm_ver);
+                 "https://github.com/technic-informatique/technic-remote/releases/tag/v%s", norm_ver);
     }
 
     if (tr_jv_is_obj(linux_plat)) {
@@ -441,11 +441,11 @@ bool tr_update_format_command_for_platform(const char *latest_version, const cha
     } else if (is_deb) {
         const char *deb_arch = strcmp(plat, "linux-deb-arm64") == 0 ? "arm64" : "amd64";
         snprintf(url_buf, sizeof(url_buf),
-                 "https://github.com/LewisOrton/technic-remote/releases/download/v%s/technic-remote_%s_%s.deb",
+                 "https://github.com/technic-informatique/technic-remote/releases/download/v%s/technic-remote_%s_%s.deb",
                  norm_ver, norm_ver, deb_arch);
     } else {
         snprintf(url_buf, sizeof(url_buf),
-                 "https://github.com/LewisOrton/technic-remote/releases/download/v%s/technic-remote-%s-1-x86_64.pkg.tar.zst",
+                 "https://github.com/technic-informatique/technic-remote/releases/download/v%s/technic-remote-%s-1-x86_64.pkg.tar.zst",
                  norm_ver, norm_ver);
     }
 

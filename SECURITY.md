@@ -21,7 +21,7 @@ The following are intentional design boundaries and are not treated as security 
 
 ## Release Integrity & Privacy
 
-- Official published releases on `github.com/LewisOrton/technic-remote/releases` are built directly from public source on GitHub-hosted Actions runners and ship with SHA-256 checksums (`SHA256SUMS.txt`), GitHub build provenance attestations, and OS code signatures (Apple Developer ID signing and notarization on macOS; Authenticode EV on Windows when signing is configured; unsigned CI or fork builds are for testing only).
+- Official published releases on `github.com/technic-informatique/technic-remote/releases` are built directly from public source on GitHub-hosted Actions runners and ship with SHA-256 checksums (`SHA256SUMS.txt`), GitHub build provenance attestations, and OS code signatures (Apple Developer ID signing and notarization on macOS; Authenticode EV on Windows when signing is configured; unsigned CI or fork builds are for testing only).
 - Technic Remote collects zero telemetry, analytics, or user data (aside from standard HTTPS requests to `https://updates.technic-remote.com/latest.json` for update checks and `https://dl.technic-remote.com` for cached non-English web UI locale packs). All video, audio, and input stays peer-to-peer on your own network.
 
 ## Supported Versions
@@ -43,7 +43,7 @@ Security fixes are released for the latest version of Technic Remote.
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
-Instead, use **[GitHub Private Vulnerability Reporting (Security Advisories)](https://github.com/LewisOrton/technic-remote/security/advisories/new)** to send a private report directly to Lewis Orton.
+Instead, use **[GitHub Private Vulnerability Reporting (Security Advisories)](https://github.com/technic-informatique/technic-remote/security/advisories/new)** to send a private report directly to Lewis Orton.
 
 Please include:
 - A clear description of the vulnerability and potential impact

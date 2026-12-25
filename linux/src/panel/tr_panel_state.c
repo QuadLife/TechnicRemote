@@ -696,7 +696,7 @@ void tr_panel_populate_preview_state(tr_panel_state_t *st) {
         snprintf(st->update_notes, sizeof(st->update_notes),
                  "Native Wayland fractional scaling, PipeWire portal capture, and panel visual polish.");
         snprintf(st->update_release_url, sizeof(st->update_release_url),
-                 "https://github.com/LewisOrton/technic-remote/releases/tag/v%s", preview_upd);
+                 "https://github.com/technic-informatique/technic-remote/releases/tag/v%s", preview_upd);
     }
 
     st->share_tab = TR_TAB_TAILSCALE;

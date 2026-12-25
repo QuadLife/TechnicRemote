@@ -7,7 +7,7 @@ Each release section is the single source of truth for GitHub Release notes (ext
 
 Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 
-> Native apps for iPad, Android, Desktop & Steam Deck: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/technic-remote/issues/179)).
+> Native apps for iPad, Android, Desktop & Steam Deck: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/technic-informatique/technic-remote/issues/179)).
 
 ### Highlights
 - **3-OS 10-bit HDR10 & wide-gamut streaming**: Added 10-bit HEVC HDR10 streaming on macOS and Linux (PipeWire / VA-API / NVENC / Wayland) alongside Windows, with accurate CICP / VUI colorimetry and SDR/HDR capability negotiation (#255, #308).
@@ -24,7 +24,7 @@ Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 
 ## v2.4.0 (2026-12-21)
 
-> Native apps for iPad, Android, Desktop & Steam Deck: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/technic-remote/issues/179)).
+> Native apps for iPad, Android, Desktop & Steam Deck: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/technic-informatique/technic-remote/issues/179)).
 
 ### Highlights
 - **Ubuntu & Debian Linux support (`.deb`, amd64 / arm64) and broader Wayland desktop support**: Added `.deb` packages with in-app update support, `xdg-desktop-portal` + PipeWire capture and RemoteDesktop/EIS input for GNOME and KDE Plasma 6, Sway headless virtual displays, native portal virtual displays with dynamic resolution resizing, and runtime software H.264 fallback.
@@ -58,7 +58,7 @@ Merry Christmas! Here is v2.5.0, my Christmas gift release 🎄
 
 ## v2.3.0 (2026-12-19)
 
-> Native apps for iOS, Android & Steam: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/LewisOrton/technic-remote/issues/179)).
+> Native apps for iOS, Android & Steam: [technic-remote.com/apps](https://technic-remote.com/apps/) (feedback: [#179](https://github.com/technic-informatique/technic-remote/issues/179)).
 
 ### Highlights
 - **Color-accurate wide-gamut & HDR10 streaming (ITU-T H.273 / CICP)**: Added native Display P3 wide-gamut streaming on macOS, opt-in 10-bit HDR10 (BT.2020 / PQ) streaming on Windows (#12), and accurate sRGB BT.709 VUI colorimetry signaling on Linux NVENC and VA-API encoders.
