@@ -166,7 +166,7 @@ void waitForTargetDirProcesses(const std::wstring& targetDir, DWORD timeoutMs) {
     }
 }
 
-bool stopTechnic RemoteServiceIfRunning() {
+bool stopTechnicRemoteServiceIfRunning() {
     SC_HANDLE scm = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
     if (!scm) return false;
     SC_HANDLE svc = OpenServiceW(scm, L"Technic Remote", SERVICE_STOP | SERVICE_QUERY_STATUS);
@@ -192,7 +192,7 @@ bool stopTechnic RemoteServiceIfRunning() {
     return wasRunning;
 }
 
-void startTechnic RemoteService() {
+void startTechnicRemoteService() {
     SC_HANDLE scm = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
     if (!scm) return;
     SC_HANDLE svc = OpenServiceW(scm, L"Technic Remote", SERVICE_START);
@@ -630,7 +630,7 @@ int runApplyUpdate(const std::vector<std::wstring>& args) {
     waitForPid(panelPid, 10000);
     waitForTargetDirProcesses(targetDir, 15000);
 
-    bool serviceWasRunning = stopTechnic RemoteServiceIfRunning();
+    bool serviceWasRunning = stopTechnicRemoteServiceIfRunning();
     const bool hardenForService =
         fs::isCurrentProcessElevated() && fs::isTrustedServiceDirectory(targetDir);
     bool ok = true;
@@ -643,7 +643,7 @@ int runApplyUpdate(const std::vector<std::wstring>& args) {
     if (ok) ensureFirewallRules(fs::join(targetDir, L"Technic Remote.exe"));
 
     if (serviceWasRunning) {
-        startTechnic RemoteService();
+        startTechnicRemoteService();
         if (relaunchPanel) {
             auto hostExe = fs::join(targetDir, L"Technic Remote.exe");
             if (fs::exists(hostExe))
