@@ -26,7 +26,7 @@ if(MSVC)
     string(REGEX REPLACE "(^| )[/-]Ob[0-9]" "" ${_flag_var} "${${_flag_var}}")
   endforeach()
   set(_tv_is_mixed_target "$<OR:$<STREQUAL:$<TARGET_PROPERTY:NAME>,media>,$<STREQUAL:$<TARGET_PROPERTY:NAME>,rtc>,$<STREQUAL:$<TARGET_PROPERTY:NAME>,tailrtc>>")
-  set(_tv_is_setup_target "$<STREQUAL:$<TARGET_PROPERTY:NAME>,Technic Remote.Setup>")
+  set(_tv_is_setup_target "$<STREQUAL:$<TARGET_PROPERTY:NAME>,TechnicRemote.Setup>")
   add_compile_options(
     $<$<CONFIG:Release>:/O1>
     $<$<AND:$<CONFIG:Release>,$<NOT:${_tv_is_mixed_target}>>:/Ob0>
@@ -156,7 +156,7 @@ add_library(host STATIC
 )
 target_link_libraries(host PUBLIC rtc winhttp wtsapi32 wintrust version setupapi cfgmgr32 newdev windowscodecs powrprof)
 
-add_executable(Technic Remote WIN32
+add_executable(TechnicRemote WIN32
   host/Main.cpp
   Packaging/Icon.rc
   panel/Panel.cpp
@@ -178,9 +178,10 @@ add_executable(Technic Remote WIN32
   installer/LzmaBcj.c
   installer/TarUnpack.c
 )
-tv_add_version_rc(Technic Remote "Technic Remote" "Technic Remote" "Technic Remote.exe")
-target_include_directories(Technic Remote PRIVATE host panel installer ../shared)
-target_link_libraries(Technic Remote PRIVATE host comctl32 d2d1 dwrite uiautomationcore userenv)
+tv_add_version_rc(TechnicRemote "Technic Remote" "Technic Remote" "Technic Remote.exe")
+target_include_directories(TechnicRemote PRIVATE host panel installer ../shared)
+target_link_libraries(TechnicRemote PRIVATE host comctl32 d2d1 dwrite uiautomationcore userenv)
+set_target_properties(TechnicRemote PROPERTIES OUTPUT_NAME "Technic Remote")
 
 add_executable(technic-remote-cli host/cli/CliMain.c)
 tv_add_version_rc(technic-remote-cli "Technic Remote CLI" "technic-remote" "technic-remote.com")
@@ -191,16 +192,17 @@ target_link_libraries(technic-remote-cli PRIVATE kernel32)
 set_target_properties(technic-remote-cli PROPERTIES OUTPUT_NAME "technic-remote" SUFFIX ".com")
 
 add_custom_target(sync_web ALL
-  COMMAND ${CMAKE_COMMAND} -E rm -rf "$<TARGET_FILE_DIR:Technic Remote>/Web"
+  COMMAND ${CMAKE_COMMAND} -E rm -rf "$<TARGET_FILE_DIR:TechnicRemote>/Web"
   COMMAND ${CMAKE_COMMAND} -E copy_directory
-    "${CMAKE_CURRENT_SOURCE_DIR}/../web" "$<TARGET_FILE_DIR:Technic Remote>/Web")
+    "${CMAKE_CURRENT_SOURCE_DIR}/../web" "$<TARGET_FILE_DIR:TechnicRemote>/Web")
 
-add_executable(Technic Remote.Setup WIN32 Packaging/Icon.rc installer/SetupBootstrap.c installer/LzmaBcj.c installer/TarUnpack.c installer/app.manifest)
-tv_add_version_rc(Technic Remote.Setup "Technic Remote Setup" "Technic Remote.Setup" "Technic Remote-Setup.exe")
-target_compile_options(Technic Remote.Setup PRIVATE /O1 /GS- /utf-8)
-target_compile_definitions(Technic Remote.Setup PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE)
-target_link_options(Technic Remote.Setup PRIVATE /NODEFAULTLIB /ENTRY:wWinMainCRTStartup /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF=10 /INCREMENTAL:NO)
-target_link_libraries(Technic Remote.Setup PRIVATE kernel32 user32)
+add_executable(TechnicRemote.Setup WIN32 Packaging/Icon.rc installer/SetupBootstrap.c installer/LzmaBcj.c installer/TarUnpack.c installer/app.manifest)
+tv_add_version_rc(TechnicRemote.Setup "Technic Remote Setup" "Technic Remote.Setup" "Technic Remote-Setup.exe")
+target_compile_options(TechnicRemote.Setup PRIVATE /O1 /GS- /utf-8)
+target_compile_definitions(TechnicRemote.Setup PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE)
+target_link_options(TechnicRemote.Setup PRIVATE /NODEFAULTLIB /ENTRY:wWinMainCRTStartup /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF=10 /INCREMENTAL:NO)
+target_link_libraries(TechnicRemote.Setup PRIVATE kernel32 user32)
+set_target_properties(TechnicRemote.Setup PROPERTIES OUTPUT_NAME "Technic Remote.Setup")
 
 option(TECHNIC_REMOTE_HTTP_TESTS "Build isolated raw TCP HTTP contract fixture" OFF)
 if(TECHNIC_REMOTE_HTTP_TESTS)
