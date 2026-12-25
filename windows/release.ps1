@@ -121,11 +121,11 @@ try {
         $setupPath=Join-Path (Resolve-Path $OutputDir).Path "Technic Remote-$Version-windows-$Architecture-setup.exe"
         $setupStage=Join-Path $stage 'setup.exe'
         Copy-Item -LiteralPath $setupSrc -Destination $setupStage -Force
-        if (-not ('Technic RemoteResEmbed' -as [type])) {
+        if (-not ('TechnicRemoteResEmbed' -as [type])) {
             Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-public static class Technic RemoteResEmbed {
+public static class TechnicRemoteResEmbed {
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     public static extern IntPtr BeginUpdateResourceW(string pFileName, bool bDeleteExistingResources);
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
@@ -141,16 +141,16 @@ public static class Technic RemoteResEmbed {
             throw "TRL2 payload compression or round-trip verification failed"
         }
         $payloadBytes=[System.IO.File]::ReadAllBytes($lzmaPath)
-        $hUpd=[Technic RemoteResEmbed]::BeginUpdateResourceW($setupStage, $false)
+        $hUpd=[TechnicRemoteResEmbed]::BeginUpdateResourceW($setupStage, $false)
         if ($hUpd -eq [IntPtr]::Zero) {
             throw "BeginUpdateResourceW failed for $setupStage (err=$([System.Runtime.InteropServices.Marshal]::GetLastWin32Error()))"
         }
-        $ok=[Technic RemoteResEmbed]::UpdateResourceW($hUpd, [IntPtr]10, [IntPtr]201, 0, $payloadBytes, [uint32]$payloadBytes.Length)
+        $ok=[TechnicRemoteResEmbed]::UpdateResourceW($hUpd, [IntPtr]10, [IntPtr]201, 0, $payloadBytes, [uint32]$payloadBytes.Length)
         if (-not $ok) {
-            [void][Technic RemoteResEmbed]::EndUpdateResourceW($hUpd, $true)
+            [void][TechnicRemoteResEmbed]::EndUpdateResourceW($hUpd, $true)
             throw "UpdateResourceW failed for $setupStage (err=$([System.Runtime.InteropServices.Marshal]::GetLastWin32Error()))"
         }
-        if (-not [Technic RemoteResEmbed]::EndUpdateResourceW($hUpd, $false)) {
+        if (-not [TechnicRemoteResEmbed]::EndUpdateResourceW($hUpd, $false)) {
             throw "EndUpdateResourceW failed for $setupStage (err=$([System.Runtime.InteropServices.Marshal]::GetLastWin32Error()))"
         }
         Invoke-CodeSign $setupStage

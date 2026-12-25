@@ -202,7 +202,7 @@ static void testVersionCapacityBoundaries() {
     }
 }
 
-static void testTechnic RemoteUrlsAndUtf8() {
+static void testTechnicRemoteUrlsAndUtf8() {
     const std::vector<std::string> urls = {
         "https://desktop.tail1a2b3c.ts.net:7443",
         "http://192.168.100.254:7444/?token=0123456789abcdef0123456789abcdef",
@@ -306,7 +306,7 @@ int main() {
     testGoldenMatrices();
     testVersionCapacityBoundaries();
     testAlphanumericMode();
-    testTechnic RemoteUrlsAndUtf8();
+    testTechnicRemoteUrlsAndUtf8();
     testOverflowAndErrorHandling();
     std::printf("PASS test_miniqr (%d checks)\n", g_checks);
     return 0;
